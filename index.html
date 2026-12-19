@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teresita Cevichería Restobar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sunny beach restobar, warm and festive, true to the Teresita logo
+   IDEA the logo's own scene: blurred tropical beach, palm fronds, white hand-drawn seafood, pink and navy lettering
+   PICTURE full-bleed beach with the real logo floating centre stage, palms swaying, gulls and foam moving
+   COLOUR sea turquoise #0f8f8c, logo magenta #e8157b, logo navy #10357a, sand #f2cf8a, fish sky #3fa9dd
+   TYPE Baloo 2 (rounded like "Cevicheria - Restobar") + Nunito
+   LAYOUT laptop: poster hero, logo centred over sand with copy and buttons below; phone: same stack, logo 80vw */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a2e);--ink:light-dark(#0f2547,#eaf3fb);--mute:light-dark(#4b5d77,#a8bdd3);--line:light-dark(#e6ecf3,#1c3552);--card:light-dark(#ffffff,#0c2440);--sandbg:light-dark(#fff6e3,#0b2036);--pink:#e8157b;--navy:#10357a;--sea:#0f8f8c;--sea2:#0a6f78;--sky:#3fa9dd;--sand:#f2cf8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);color:var(--navy)}
+:root[data-theme=dark] h2{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#fff}}
+h2 em{font-style:normal;color:var(--pink)}
+h3{font-size:21px}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,100px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.b-pink{background:var(--pink);color:#fff;box-shadow:0 6px 0 #a50a55,0 14px 24px -10px #e8157b99}
+.b-pink:hover{box-shadow:0 9px 0 #a50a55,0 18px 28px -10px #e8157b99}
+.b-white{background:#fff;color:var(--navy);box-shadow:0 6px 0 #c9d6e6}
+.b-navy{background:var(--navy);color:#fff;box-shadow:0 6px 0 #071f4d}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+nav.solid{background:color-mix(in srgb,#ffffff 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 6px 24px -16px #0f254766}
+.nav{display:flex;align-items:center;gap:22px;height:72px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand img{height:54px;width:auto;transition:transform .3s}
+.brand:hover img{transform:rotate(-6deg) scale(1.05)}
+.links{display:flex;gap:24px;margin:0 0 0 auto;list-style:none;padding:0}
+.links a{text-decoration:none;font-weight:800;color:var(--navy);text-shadow:0 0 10px #fff,0 0 2px #fff;position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--pink);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.links a:hover::after{transform:scaleX(1)}
+.nav>.btn{min-height:44px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--navy);cursor:pointer;box-shadow:0 4px 12px -6px #0006}
+@media(max-width:900px){.burger{display:grid;place-items:center}.links{display:none;position:absolute;top:72px;left:12px;right:12px;flex-direction:column;gap:0;background:#fff;border-radius:18px;padding:8px 20px;box-shadow:0 20px 40px -20px #0f254799}.links.open{display:flex}.links a{display:block;padding:13px 0;border-bottom:1px solid #e6ecf3}.nav>.btn{display:none}}
+/* hero */
+.hero{position:relative;min-height:min(100svh,860px);overflow:hidden;display:grid;place-items:center;text-align:center;padding:96px max(5vw,16px) 150px;color:var(--navy)}
+.bg{position:absolute;inset:-6% -2%;background:url(playa.webp) center 55%/cover;will-change:transform;transform:translate3d(0,var(--py,0),0) scale(1.06)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f8f8c33,transparent 40%,#f2cf8a55 80%);z-index:1}
+.lart{position:absolute;top:0;right:0;width:min(62vw,820px);opacity:.75;-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 65%,transparent 92%);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 65%,transparent 92%);z-index:2;animation:drift 9s ease-in-out infinite}
+.palm{position:absolute;z-index:3;pointer-events:none}
+.palm.p1{top:-30px;right:-40px;width:clamp(200px,30vw,420px);transform-origin:100% 0;animation:sway 6s ease-in-out infinite}
+.palm.p2{bottom:90px;left:-60px;width:clamp(160px,22vw,300px);transform-origin:0 100%;animation:sway 7.5s ease-in-out infinite reverse;opacity:.9}
+.gulls{position:absolute;top:16%;left:0;width:100%;height:120px;z-index:3;pointer-events:none}
+.gull{animation:fly 22s linear infinite}
+.gull.g2{animation-duration:30s;animation-delay:-12s}
+.gull path{animation:flap .9s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+.hin{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:820px}
+.logo{width:clamp(230px,min(34vw,44svh),440px);filter:drop-shadow(0 22px 28px #0f254755);animation:bob 5s ease-in-out infinite;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
+.hero h1{font-size:clamp(30px,4.4vw,52px);color:var(--navy);text-shadow:0 2px 0 #ffffffaa}
+.hero p{font-size:18px;font-weight:600;margin:0;max-width:36em;color:#1d2f52}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
+.foam{position:absolute;left:0;right:0;bottom:-1px;height:120px;z-index:5}
+.foam path{animation:wash 8s ease-in-out infinite}
+.foam path.f2{animation-duration:11s;animation-direction:reverse}
+.facts{position:absolute;z-index:6;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;width:calc(100% - 32px);max-width:760px;font-size:14px;color:var(--mute);font-weight:600}
+.facts div{white-space:nowrap}
+.facts strong{color:var(--pink);font:800 18px "Baloo 2",sans-serif;margin-right:6px}
+@keyframes sway{50%{transform:rotate(-5deg)}}
+@keyframes bob{50%{translate:0 -14px}}
+@keyframes drift{50%{transform:translateX(-18px)}}
+@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
+@keyframes flap{to{transform:scaleY(.4)}}
+@keyframes wash{50%{transform:translateX(-60px)}}
+@media(max-width:600px){.hero{padding-bottom:170px}.logo{width:min(72vw,330px)}.lart{width:120vw;opacity:.5}.facts{gap:4px 18px}}
+/* ticker */
+.tk{overflow:hidden;padding:14px 0;margin:-14px 0 -14px;position:relative;z-index:7}
+.ticker{background:var(--pink);color:#fff;overflow:hidden;transform:rotate(-1.2deg);margin:0 -10px;box-shadow:0 10px 30px -14px #e8157b}
+.track{display:flex;width:max-content;animation:tick 34s linear infinite}
+.track span{font:800 22px "Baloo 2",sans-serif;padding:12px 24px;white-space:nowrap}
+.track span:nth-child(3n){color:#ffe0ef}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* section heads */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:32px}
+.head p{margin:10px 0 0;color:var(--mute);max-width:36em;font-size:17px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer;transition:all .2s}
+.tabs button:hover{border-color:var(--pink);color:var(--pink)}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* dishes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.dish{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 18px 40px -28px #0f254799;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:pop .45s both}
+.dish:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 50px -26px #0f2547aa}
+.ph{height:170px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.ph svg{position:absolute;left:50%;bottom:-6px;width:210px;translate:-50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.dish:hover .ph svg{transform:scale(1.1) rotate(-5deg)}
+.ph::after{content:"";position:absolute;inset:0;background:url(lineart.png) right -40px top -10px/360px auto no-repeat;opacity:.35}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:#fff;color:var(--pink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 4px 10px -4px #0005}
+.dish .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{color:var(--ink)}
+.dish p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.price{font:800 26px "Baloo 2",sans-serif;white-space:nowrap;color:var(--pink)}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.add:hover{background:var(--pink);transform:scale(1.05)}
+.add.ok{background:var(--sea)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+/* restobar */
+.bar{background:linear-gradient(135deg,#0b2a63,var(--navy) 55%,#1a1f6e);color:#fff;overflow:hidden}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.bar h2{color:#fff}
+.bar p{color:#c8d6f0;font-size:17px}
+.drinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.drink{background:#ffffff12;border:1px solid #ffffff22;border-radius:20px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;transition:background .3s,transform .3s}
+.drink:hover{background:#ffffff22;transform:translateY(-4px)}
+.drink svg{width:64px;height:76px}
+.drink b{display:block;font:800 19px "Baloo 2",sans-serif}
+.drink span{color:#f9a8cf;font-weight:800;white-space:nowrap}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(#e8157b55,transparent 70%);right:-120px;top:-120px;animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.drinks{grid-template-columns:minmax(0,1fr)}}
+/* combos */
+.combos{background:linear-gradient(180deg,var(--sea),var(--sea2));color:#fff;overflow:hidden}
+.combos::before{content:"";position:absolute;inset:0;background:url(lineart.png) center top/900px auto repeat-x;opacity:.25}
+.combos h2{color:#fff}
+.combos .head p{color:#d4f1ef}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.combo{background:#fff;color:#0f2547;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;transition:transform .35s}
+.combo:hover{transform:translateY(-8px) rotate(.6deg)}
+.combo.star{background:var(--pink);color:#fff}
+.combo.star .price{color:#fff}
+.combo.star .old{color:#ffd0e6}
+.combo ul{margin:0;padding-left:20px;flex:1}
+.combo .old{text-decoration:line-through;color:#7a8aa3;font-size:15px;margin-left:8px;font-family:Nunito}
+.combo .btn{align-self:stretch}
+.ribbon{position:absolute;top:-12px;right:22px;background:var(--sand);color:#5a3b00;font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;border:2px solid #ffffff66;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-900px);opacity:0}}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.step{background:var(--sandbg);border-radius:24px;padding:24px}
+.step .ic{width:70px;height:70px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:14px;box-shadow:0 8px 20px -12px #0f254799;transition:transform .4s}
+.step:hover .ic{transform:rotate(-12deg) scale(1.08)}
+.step svg{width:44px;height:44px}
+.step p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* order */
+.order{background:var(--sandbg)}
+.ogrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.order .lead{color:var(--mute);font-size:17px}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:0 10px 24px -20px #0f2547}
+.opt i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#ffe0ef;font-style:normal}
+.opt b{display:block;color:var(--ink)}
+.opt span{color:var(--mute);font-size:14px}
+.cart{background:#fff;color:#0f2547;border-radius:28px;padding:26px;box-shadow:0 30px 60px -30px #0f2547aa;border-top:8px solid var(--pink)}
+.cart h3{font-size:26px;margin-bottom:8px}
+.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#eef3f9;border-radius:14px;padding:5px;margin:10px 0 14px}
+.mode button{min-height:44px;border:0;border-radius:10px;background:transparent;font:800 14px Nunito;color:#4b5d77;cursor:pointer;transition:all .2s}
+.mode button[aria-pressed=true]{background:#fff;color:var(--pink);box-shadow:0 4px 10px -6px #0f254766}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #d8e0ea}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid #d8e0ea;background:#fff;font:800 16px Nunito;cursor:pointer;color:#0f2547}
+.qty button:hover{border-color:var(--pink);color:var(--pink)}
+.lp{white-space:nowrap;font-weight:800;min-width:5.5em;text-align:right}
+.empty{color:#5a6b80;padding:16px 0}
+.total{display:flex;justify-content:space-between;font:800 26px "Baloo 2",sans-serif;margin:14px 0 6px;color:var(--navy)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.fields .full{grid-column:1/-1}
+.cart label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.cart select,.cart input{width:100%;min-height:48px;border-radius:12px;border:2px solid #d8e0ea;padding:0 12px;font:16px Nunito;background:#fff;color:#0f2547}
+.cart input:focus,.cart select:focus{border-color:var(--sky);outline:0}
+.hide{display:none}
+#send{width:100%;margin-top:18px;background:#1fae4b;color:#fff;box-shadow:0 6px 0 #127a33}
+#send:disabled{opacity:.7;cursor:wait}
+.track-box{margin-top:22px;background:var(--card);border-radius:20px;padding:20px;box-shadow:0 10px 24px -20px #0f2547}
+.track-box h3{color:var(--navy);margin-bottom:10px}
+.tk-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.tk-row input{min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:16px Nunito;background:var(--bg);color:var(--ink)}
+.steps-st{margin-top:12px;color:var(--mute)}
+.steps-st ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+.steps-st li{padding:6px 12px;border-radius:999px;background:var(--line);font-weight:800;font-size:14px}
+.steps-st li.on{background:var(--pink);color:#fff}
+@media(max-width:520px){.tk-row{grid-template-columns:minmax(0,1fr)}}
+.modal{position:fixed;inset:0;z-index:40;background:#0f2547aa;display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
+.modal[hidden]{display:none}
+.mbox{background:#fff;color:#0f2547;border-radius:28px;padding:30px;max-width:440px;width:100%;text-align:center;animation:pop .35s both;border-top:8px solid var(--pink)}
+.mcheck{display:grid;place-items:center;margin-bottom:8px}
+.mbox h3{font-size:30px;color:var(--navy)}
+.mcode{font:800 40px "Baloo 2",sans-serif;color:var(--pink);letter-spacing:.04em;margin:8px 0}
+.msmall{font-size:14px;color:#5a6b80}
+.mbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.cart small{display:block;margin-top:12px;color:#5a6b80}
+@media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}}
+/* visit + footer */
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.info{border-radius:24px;padding:24px;background:var(--card);box-shadow:0 1px 0 var(--line),0 18px 40px -30px #0f254799}
+.info h3{margin-bottom:10px;color:var(--pink)}
+.hours{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:4px 16px}
+.hours span:nth-child(even){white-space:nowrap;font-weight:800}
+@media(max-width:860px){.igrid{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--navy);color:#c8d6f0;font-size:15px;position:relative}
+footer svg.top{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.fgrid img{height:90px;width:auto}
+.note{font-size:13px;opacity:.8}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .35s;z-index:30;white-space:nowrap;visibility:hidden;box-shadow:0 12px 30px -10px #0008}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.fab{position:fixed;right:18px;bottom:18px;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 12px 26px -8px #e8157bcc;transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab b{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--navy);font-size:13px;display:grid;place-items:center;padding:0 6px}
+@supports (animation-timeline:view()){.rv{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}
+@keyframes reveal{from{transform:translateY(46px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bg{transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="nav">
+    <a class="brand" href="#inicio" aria-label="Teresita, inicio"><img src="logo-sm.webp" alt="Teresita Cevichería Restobar" width="180" height="164"></a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <ul class="links" id="links">
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#restobar">Restobar</a></li>
+      <li><a href="#combos">Combos</a></li>
+      <li><a href="#pedido">Pedidos y reservas</a></li>
+      <li><a href="#visitanos">Visítanos</a></li>
+    </ul>
+    <a class="btn b-pink" href="#pedido">Pide ahora</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="bg" id="bg"></div>
+  <img class="lart" src="lineart.png" alt="">
+  <svg class="palm p1" viewBox="0 0 400 300" aria-hidden="true"><g fill="#0d5f3a"><path d="M400 0C320 30 250 60 170 150c60-40 130-70 230-80z"/><path d="M400 20C330 80 300 150 280 260c40-80 80-150 120-190z" fill="#127a4a"/><path d="M400 10C300 0 200 10 90 60c90-10 190-10 310 10z" fill="#0b4f30"/></g><g stroke="#e7f6ec" stroke-width="2" opacity=".35" fill="none"><path d="M398 6C320 40 250 80 180 145"/><path d="M398 24C340 90 305 160 286 250"/></g></svg>
+  <svg class="palm p2" viewBox="0 0 300 300" aria-hidden="true"><path d="M0 300C40 220 100 150 220 90 140 160 80 230 40 300z" fill="#127a4a"/><path d="M0 300C20 200 50 120 130 30 90 130 60 210 30 300z" fill="#0d5f3a"/><path d="M0 300C60 260 160 230 290 230 170 250 80 280 20 300z" fill="#0b4f30"/></svg>
+  <svg class="gulls" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><g class="gull"><path d="M0 40q12-14 24 0q12-14 24 0" fill="none" stroke="#10357a" stroke-width="3" stroke-linecap="round"/></g><g class="gull g2"><path d="M0 80q9-10 18 0q9-10 18 0" fill="none" stroke="#10357a" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+  <div class="hin">
+    <img class="logo" id="logo" src="logo.webp" alt="Teresita Cevichería Restobar" width="900" height="818">
+    <h1>Del mar a tu mesa, con el sabor de siempre</h1>
+    <p>Ceviches recién hechos, mariscos al fuego y la mejor barra de la playa. Pide por delivery, recoge en el local o reserva tu mesa.</p>
+    <div class="cta"><a class="btn b-pink" href="#pedido">Hacer mi pedido</a><a class="btn b-white" href="#carta">Ver la carta</a></div>
+  </div>
+  <svg class="foam" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="f2" d="M-100 50q100-40 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H-100z" fill="#ffffff88"/>
+    <path d="M-100 70q100-34 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0V120H-100z" fill="var(--bg)"/>
+  </svg>
+  <div class="facts"><div><strong>11:00 – 23:00</strong>abierto todos los días</div><div><strong>Delivery</strong>a domicilio</div><div><strong>Reservas</strong>para grupos y eventos</div></div>
+</header>
+
+<div class="tk"><div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div></div>
+
+<section class="band" id="carta">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Nuestra <em>carta</em></h2><p>Todo se prepara al momento. Dinos tu punto de picante: suave, normal o bravo.</p></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Filtrar carta"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band bar" id="restobar">
+  <div class="glow"></div>
+  <div class="wrap bgrid">
+    <div class="rv">
+      <h2>De día cevichería, de noche <em>restobar</em></h2>
+      <p>Cuando baja el sol, Teresita se prende: cócteles de la casa, cerveza bien helada y música para compartir con los amigos.</p>
+      <a class="btn b-pink" href="#pedido" data-mode="Reservar mesa">Reservar mesa para la noche</a>
+    </div>
+    <div class="drinks" id="drinks"></div>
+  </div>
+</section>
+
+<section class="band combos" id="combos">
+  <div id="bubbles"></div>
+  <div class="wrap" style="position:relative">
+    <div class="head rv"><div><h2>Combos para compartir</h2><p>Lo más pedido los fines de semana, a precio de combo.</p></div></div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Así lo <em>preparamos</em></h2><p>Buen producto y rapidez entre el corte y tu mesa.</p></div></div>
+    <div class="steps">
+      <div class="step rv"><div class="ic"><svg viewBox="0 0 64 64"><path d="M6 34c10-14 30-16 44-4l8-8v24l-8-8C36 50 16 48 6 34z" fill="#3fa9dd"/><circle cx="18" cy="32" r="3" fill="#10357a"/></svg></div><h3>Pesca del día</h3><p>Pescado y mariscos frescos que llegan cada mañana.</p></div>
+      <div class="step rv"><div class="ic"><svg viewBox="0 0 64 64"><rect x="10" y="20" width="20" height="20" rx="4" fill="#fff6e3" stroke="#10357a" stroke-width="3"/><rect x="34" y="24" width="20" height="20" rx="4" fill="#fff6e3" stroke="#10357a" stroke-width="3"/><path d="M8 52h48" stroke="#e8157b" stroke-width="4" stroke-linecap="round"/></svg></div><h3>Corte al momento</h3><p>Cubos parejos, cortados solo cuando llega tu pedido.</p></div>
+      <div class="step rv"><div class="ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#5fae3b"/><circle cx="32" cy="32" r="19" fill="#e9f7c9"/><path d="M32 13v38M13 32h38M19 19l26 26M45 19 19 45" stroke="#a6d672" stroke-width="3"/></svg></div><h3>Limón al instante</h3><p>Exprimido a mano para que no amargue.</p></div>
+      <div class="step rv"><div class="ic"><svg viewBox="0 0 64 64"><path d="M8 30h48c0 14-11 24-24 24S8 44 8 30z" fill="#e8157b"/><ellipse cx="32" cy="30" rx="24" ry="6" fill="#fff"/><path d="M22 22c2-6 6-6 8 0M34 20c2-6 6-6 8 0" stroke="#3fa9dd" stroke-width="3" fill="none"/></svg></div><h3>A tu mesa o tu casa</h3><p>En el local o por delivery, listo en unos 15 minutos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band order" id="pedido">
+  <div class="wrap ogrid">
+    <div class="rv">
+      <h2>Pide o <em>reserva</em> aquí</h2>
+      <p class="lead">Agrega platos desde la carta, elige cómo lo quieres y envía tu pedido. Llega directo a nuestra cocina y te damos un código para seguirlo.</p>
+      <div class="opts">
+        <div class="opt"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8157b" stroke-width="2.2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-3-8H8M15 9h3l3 8"/></svg></i><div><b>Delivery</b><span>Llevamos tu pedido a tu casa.</span></div></div>
+        <div class="opt"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8157b" stroke-width="2.2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></i><div><b>Recojo en local</b><span>Pasa por él sin hacer cola.</span></div></div>
+        <div class="opt"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8157b" stroke-width="2.2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><div><b>Reservar mesa</b><span>Elige día, hora y cuántos vienen.</span></div></div>
+      </div>
+      <form class="track-box" id="trackForm">
+        <h3>Sigue tu pedido</h3>
+        <div class="tk-row"><input id="tCode" placeholder="Código, ej. T-0012" aria-label="Código del pedido" autocapitalize="characters"><input id="tPhone" type="tel" inputmode="tel" placeholder="Tu celular" aria-label="Celular"><button class="btn b-navy" type="submit">Ver estado</button></div>
+        <div id="tOut" class="steps-st" aria-live="polite"></div>
+      </form>
+    </div>
+    <form class="cart rv" id="cart">
+      <h3>Tu pedido</h3>
+      <div class="mode" id="mode" role="group" aria-label="Tipo de pedido"><button type="button" aria-pressed="true">Delivery</button><button type="button" aria-pressed="false">Recojo en local</button><button type="button" aria-pressed="false">Reservar mesa</button></div>
+      <div id="lines"></div>
+      <div class="total"><span>Total</span><span id="tot">S/ 0.00</span></div>
+      <div class="fields">
+        <div><label for="name">Nombre</label><input id="name" autocomplete="name" placeholder="Ej. María"></div>
+        <div><label for="phone">Celular</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="9XX XXX XXX"></div>
+        <div class="full" id="fAddr"><label for="addr">Dirección de entrega</label><input id="addr" autocomplete="street-address" placeholder="Calle, número y referencia"></div>
+        <div class="hide" id="fDate"><label for="date">Día</label><input id="date" type="date"></div>
+        <div class="hide" id="fTime"><label for="time">Hora</label><input id="time" type="time" value="13:00"></div>
+        <div class="hide" id="fPeople"><label for="people">Personas</label><select id="people"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10 o más</option></select></div>
+        <div><label for="spice">Picante</label><select id="spice"><option>Normal</option><option>Suave</option><option>Bravo</option></select></div>
+      </div>
+      <div class="full"><label for="note">Nota para la cocina (opcional)</label><input id="note" maxlength="300" placeholder="Ej. sin cebolla, tocar el timbre"></div>
+      <button class="btn" id="send" type="submit">Enviar pedido</button>
+      <small id="hint">Tu pedido llega al instante a la cocina de Teresita. Pagas al recibir o en el local.</small>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="visitanos">
+  <div class="wrap">
+    <div class="head rv"><div><h2>Ven a <em>visitarnos</em></h2></div></div>
+    <div class="igrid">
+      <div class="info rv"><h3>Dirección</h3><p>Av. Principal 123, frente a la playa.</p><a class="btn b-navy" href="https://maps.google.com/?q=cevicheria+teresita" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+      <div class="info rv"><h3>Horario</h3><div class="hours"><span>Lunes a jueves</span><span>11:00 – 22:00</span><span>Viernes y sábado</span><span>11:00 – 01:00</span><span>Domingo</span><span>10:30 – 18:00</span></div></div>
+      <div class="info rv"><h3>Contacto</h3><p>WhatsApp: <b style="white-space:nowrap">+51 999 555 123</b><br>Facebook, Instagram y TikTok: Teresita Cevichería</p><a class="btn b-pink" href="https://wa.me/51999555123" target="_blank" rel="noopener">Escríbenos</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <svg class="top" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V20q100-24 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V40z" fill="#10357a"/></svg>
+  <div class="wrap fgrid">
+    <img src="logo-sm.webp" alt="Teresita Cevichería Restobar" width="180" height="164">
+    <span>© 2026 Teresita Cevichería – Restobar</span>
+    <span class="note">Precios, platos, dirección, horario y teléfono son de ejemplo.</span>
+  </div>
+</footer>
+<a class="fab" href="#pedido" aria-label="Ver mi pedido"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></a>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mcheck"><svg viewBox="0 0 52 52" width="56" height="56"><circle cx="26" cy="26" r="24" fill="#1fae4b"/><path d="M15 27l7 7 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h3 id="mTitle">¡Pedido recibido!</h3>
+  <p id="mText"></p>
+  <div class="mcode" id="mCode"></div>
+  <p class="msmall">Guarda este código para seguir tu pedido. Si quieres, avísanos también por WhatsApp.</p>
+  <div class="mbtns"><a class="btn b-pink" id="mWa" href="#" target="_blank" rel="noopener">Avisar por WhatsApp</a><button class="btn b-white" type="button" id="mClose">Listo</button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const SB_URL='https://mrupxpqdncpkoifenhbw.supabase.co';
+const SB_KEY='sb_publishable_bBZpKnqu5StI1FqW5mk2zA_9si4sYgr';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY):null;
+const WA='51999555123';
+const dishes=[
+ {id:'clasico',cat:'Ceviches',n:'Ceviche clásico',d:'Pescado del día, limón, ají limo, cebolla roja, camote y choclo.',p:25,f:'#f6ecd6',hot:1},
+ {id:'mixto',cat:'Ceviches',n:'Ceviche mixto',d:'Pescado, pulpo, calamar y langostinos en leche de tigre.',p:35,f:'#ffcfae',hot:1},
+ {id:'conchas',cat:'Ceviches',n:'Ceviche de conchas negras',d:'Conchas negras con su jugo, rocoto y cancha.',p:40,f:'#3c3a3f'},
+ {id:'carretillero',cat:'Ceviches',n:'Ceviche carretillero',d:'Ceviche clásico con chicharrón de calamar crocante.',p:32,f:'#f2c46d',hot:1},
+ {id:'tiradito',cat:'Tiraditos',n:'Tiradito al ají amarillo',d:'Láminas de pescado en crema de ají amarillo.',p:28,f:'#ffc21a'},
+ {id:'leche',cat:'Tiraditos',n:'Leche de tigre',d:'El jugo del ceviche con pescado y cancha. Levanta muertos.',p:16,f:'#f4f1e4'},
+ {id:'chicharron',cat:'Calientes',n:'Chicharrón de pescado',d:'Trozos crocantes con yuca y salsa criolla.',p:30,f:'#e0a14a'},
+ {id:'arroz',cat:'Calientes',n:'Arroz con mariscos',d:'Arroz al ají panca con mariscos y parmesano.',p:32,f:'#f08a3c'},
+ {id:'jalea',cat:'Calientes',n:'Jalea mixta',d:'Mariscos fritos, yuca, zarza criolla y tártara. Para 2.',p:48,f:'#e9b14d',hot:1},
+ {id:'parihuela',cat:'Calientes',n:'Parihuela',d:'Sopa concentrada de pescado y mariscos, bien levantadora.',p:38,f:'#d9572b'},
+ {id:'chicha',cat:'Bebidas',n:'Chicha morada (jarra)',d:'Maíz morado, piña, canela y clavo. Un litro.',p:12,f:'#6b1f5c'},
+ {id:'maracuya',cat:'Bebidas',n:'Maracuyá frozen',d:'Jugo de maracuyá frapeado, bien refrescante.',p:10,f:'#ffd23f'}
+];
+const drinks=[
+ {id:'pisco',n:'Pisco sour',d:'El clásico de la casa',p:18,c:'#f5f0c8'},
+ {id:'chilcano',n:'Chilcano',d:'Pisco, ginger ale y limón',p:16,c:'#ffe08a'},
+ {id:'michelada',n:'Michelada',d:'Cerveza, limón y sal',p:15,c:'#e8a33c'},
+ {id:'jarra',n:'Jarra de cerveza',d:'1.5 L bien helada',p:28,c:'#f6c544'}
+];
+const combos=[
+ {id:'combo-duo',n:'Dúo marino',items:['Ceviche clásico','Chicharrón de pescado','Chicha morada (jarra)'],p:58,old:67,add:['clasico','chicharron','chicha']},
+ {id:'combo-familiar',n:'Familiar Teresita',items:['Ceviche mixto','Arroz con mariscos','Jalea mixta','2 chichas moradas'],p:125,old:139,add:['mixto','arroz','jalea','chicha','chicha'],star:1},
+ {id:'combo-noche',n:'Noche de amigos',items:['Leche de tigre','Ceviche carretillero','Jarra de cerveza'],p:68,old:76,add:['leche','carretillero','jarra']}
+];
+const all=[...dishes,...drinks,...combos.map(c=>({id:c.id,n:'Combo '+c.n,p:c.p}))];
+const byId=Object.fromEntries(all.map(d=>[d.id,d]));
+const cart={};let mode='Delivery';let sending=false;
+const money=v=>'S/ '+v.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ticker */
+const words=['Ceviche clásico','Leche de tigre','Jalea mixta','Pisco sour','Arroz con mariscos','Chicharrón de pescado','Parihuela'];
+$('#track').innerHTML=[...words,...words].map(w=>`<span>${w}</span><span>✦</span>`).join('');
+
+/* dish plate illustration */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const plate=f=>{let cubes='';for(let i=0;i<9;i++){const x=60+rnd()*90,y=70+rnd()*10,s=12+rnd()*6;cubes+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${s.toFixed(0)}" height="${s.toFixed(0)}" rx="4" fill="#fff" opacity=".85" transform="rotate(${(rnd()*40-20).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
+ return `<svg viewBox="0 0 210 130" aria-hidden="true"><ellipse cx="105" cy="122" rx="92" ry="8" fill="#0f2547" opacity=".18"/><path d="M14 74h182c0 30-38 50-91 50S14 104 14 74z" fill="#fff"/><path d="M14 74h182c-2 8-6 15-12 21H26c-6-6-10-13-12-21z" fill="#3fa9dd"/><path d="M22 86h166" stroke="#fff" stroke-width="3" stroke-dasharray="9 7" opacity=".8"/><ellipse cx="105" cy="74" rx="94" ry="18" fill="#fff"/><ellipse cx="105" cy="73" rx="84" ry="13" fill="${f}"/>${cubes}<path d="M70 68q8-8 16 0M110 66q8-8 16 0" stroke="#b0186a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="160" cy="62" r="13" fill="#5fae3b"/><circle cx="160" cy="62" r="10" fill="#e9f7c9"/><path d="M45 66c4-6 10-6 12 0-4 4-8 4-12 0z" fill="#2f8a2a"/></svg>`};
+const tints=[['#bfe9f3','#69c6dc'],['#ffd9ea','#f7a1c8'],['#fde7b6','#f2cf8a'],['#cbe8ff','#8ec5ef']];
+const cats=['Todo',...new Set(dishes.map(d=>d.cat))];
+let cur='Todo';
+const renderTabs=()=>{$('#tabs').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')};
+const renderGrid=()=>{seed=11;$('#grid').innerHTML=dishes.filter(d=>cur==='Todo'||d.cat===cur).map((d,i)=>{const t=tints[i%4];return `<article class="dish" style="animation-delay:${i*45}ms"><div class="ph" style="--c1:${t[0]};--c2:${t[1]}">${d.hot?'<span class="badge">Más pedido</span>':''}${plate(d.f)}</div><div class="body"><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="row"><span class="price">${money(d.p)}</span><button type="button" class="add" data-id="${d.id}">Agregar</button></div></div></article>`}).join('')};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderTabs();renderGrid()});
+
+const glass=c=>`<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M14 10h36l-5 58H19z" fill="#ffffff22" stroke="#ffffff88" stroke-width="2"/><path d="M17 28h30l-3.6 38H20.6z" fill="${c}"/><circle cx="46" cy="12" r="9" fill="#5fae3b"/><circle cx="46" cy="12" r="6.5" fill="#e9f7c9"/><path d="M28 4l6 30" stroke="#e8157b" stroke-width="3" stroke-linecap="round"/></svg>`;
+$('#drinks').innerHTML=drinks.map(d=>`<div class="drink rv">${glass(d.c)}<div><b>${esc(d.n)}</b><small>${esc(d.d)}</small><br><span>${money(d.p)}</span> <button type="button" class="add" data-id="${d.id}" style="min-height:36px;padding:0 12px;margin-left:6px;background:#e8157b">Agregar</button></div></div>`).join('');
+
+$('#cgrid').innerHTML=combos.map((c,i)=>`<article class="combo rv${c.star?' star':''}">${c.star?'<span class="ribbon">El favorito</span>':''}<h3>${esc(c.n)}</h3><ul>${c.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div><span class="price">${money(c.p)}</span><span class="old">${money(c.old)}</span></div><button type="button" class="btn ${c.star?'b-white':'b-pink'}" data-combo="${i}">Agregar combo</button></article>`).join('');
+let bub='';for(let i=0;i<14;i++){const s=8+rnd()*26;bub+=`<span class="bubble" style="left:${(rnd()*100).toFixed(1)}%;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px;animation-duration:${(9+rnd()*10).toFixed(1)}s;animation-delay:-${(rnd()*15).toFixed(1)}s"></span>`}
+$('#bubbles').innerHTML=bub;
+
+/* cart */
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),1800)};
+const val=s=>$(s).value.trim();
+let waText='';
+const renderCart=()=>{
+ const ids=Object.keys(cart).filter(k=>cart[k]>0&&byId[k]);
+ const sum=ids.reduce((s,k)=>s+byId[k].p*cart[k],0);
+ $('#lines').innerHTML=ids.length?ids.map(k=>`<div class="line"><span>${esc(byId[k].n)}</span><span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${cart[k]}</b><button type="button" data-q="${k}" data-d="1" aria-label="Agregar uno">+</button></span><span class="lp">${money(byId[k].p*cart[k])}</span></div>`).join(''):`<div class="empty">${mode==='Reservar mesa'?'Puedes reservar sin pedir platos, o adelantar tu pedido.':'Aún no agregas platos. Empieza por un ceviche clásico.'}</div>`;
+ $('#tot').textContent=money(sum);
+ $('#count').textContent=ids.reduce((s,k)=>s+cart[k],0);
+ const res=mode==='Reservar mesa';
+ $('#fAddr').classList.toggle('hide',mode!=='Delivery');
+ ['#fDate','#fTime','#fPeople'].forEach(s=>$(s).classList.toggle('hide',!res));
+ if(!sending)$('#send').textContent=res?'Enviar reserva':'Enviar pedido';
+ let txt=`Hola Teresita, quiero ${res?'reservar una mesa':'hacer un pedido'} (${mode}):\n`;
+ if(ids.length)txt+=ids.map(k=>`• ${cart[k]} x ${byId[k].n}`).join('\n')+`\nTotal: ${money(sum)}\n`;
+ if(res)txt+=`Día: ${val('#date')||'-'}  Hora: ${val('#time')||'-'}  Personas: ${$('#people').value}\n`;
+ if(mode==='Delivery')txt+=`Dirección: ${val('#addr')||'-'}\n`;
+ txt+=`Picante: ${$('#spice').value}\nNombre: ${val('#name')||'-'}  Celular: ${val('#phone')||'-'}`;
+ waText=txt;
+ try{localStorage.setItem('teresitaCart',JSON.stringify({cart}))}catch(e){}
+};
+const add=id=>{cart[id]=(cart[id]||0)+1};
+const setMode=m=>{mode=m;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===m));renderCart()};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.add');
+ if(a){add(a.dataset.id);renderCart();a.textContent='¡Listo!';a.classList.add('ok');setTimeout(()=>{a.textContent='Agregar';a.classList.remove('ok')},1100);toast(byId[a.dataset.id].n+' agregado');return}
+ const c=e.target.closest('[data-combo]');
+ if(c){const k=combos[c.dataset.combo];add(k.id);renderCart();toast('Combo '+k.n+' agregado');return}
+ const q=e.target.closest('[data-q]');
+ if(q){const k=q.dataset.q;cart[k]=Math.max(0,cart[k]+Number(q.dataset.d));renderCart();return}
+ const m=e.target.closest('#mode button');if(m){setMode(m.textContent);return}
+ const dm=e.target.closest('[data-mode]');if(dm)setMode(dm.dataset.mode);
+});
+['#name','#phone','#addr','#date','#time','#people','#spice'].forEach(s=>$(s).addEventListener('input',renderCart));
+const waUrl=extra=>`https://wa.me/${WA}?text=${encodeURIComponent((extra?extra+'\n':'')+waText)}`;
+const showModal=(code,total)=>{const res=mode==='Reservar mesa';$('#mTitle').textContent=res?'¡Reserva recibida!':'¡Pedido recibido!';$('#mText').textContent=res?`Te esperamos el ${val('#date')} a las ${val('#time')}.`:`Ya está en nuestra cocina. Total a pagar: ${money(Number(total))}.`;$('#mCode').textContent=code;$('#mWa').href=waUrl('Código '+code);$('#modal').hidden=false;$('#mClose').focus()};
+$('#mClose').addEventListener('click',()=>{$('#modal').hidden=true});
+$('#cart').addEventListener('submit',async e=>{
+ e.preventDefault();if(sending)return;
+ const ids=Object.keys(cart).filter(k=>cart[k]>0&&byId[k]);
+ if(mode!=='Reservar mesa'&&!ids.length){toast('Agrega al menos un plato');return}
+ if(!val('#name')||!val('#phone')){toast('Escribe tu nombre y celular');(val('#name')?$('#phone'):$('#name')).focus();return}
+ if(val('#phone').replace(/\D/g,'').length<6){toast('Revisa tu número de celular');$('#phone').focus();return}
+ if(mode==='Delivery'&&!val('#addr')){toast('Escribe la dirección de entrega');$('#addr').focus();return}
+ if(!sb){toast('Sin conexión: te llevamos a WhatsApp');open(waUrl(),'_blank');return}
+ sending=true;$('#send').disabled=true;$('#send').textContent='Enviando…';
+ const res=mode==='Reservar mesa';
+ const {data,error}=await sb.rpc('crear_pedido',{p_tipo:mode,p_nombre:val('#name'),p_celular:val('#phone'),p_items:ids.map(k=>({id:k,q:cart[k]})),p_direccion:mode==='Delivery'?val('#addr'):null,p_fecha:res?val('#date'):null,p_hora:res?val('#time'):null,p_personas:res?$('#people').value:null,p_picante:$('#spice').value,p_nota:val('#note')||null});
+ sending=false;$('#send').disabled=false;
+ if(error||!data||!data[0]){renderCart();toast(error&&error.message?error.message:'No se pudo enviar. Intenta otra vez.');return}
+ const {codigo,total}=data[0];
+ try{localStorage.setItem('teresitaUltimo',JSON.stringify({codigo,cel:val('#phone')}))}catch(x){}
+ showModal(codigo,total);
+ $('#tCode').value=codigo;$('#tPhone').value=val('#phone');
+ for(const k in cart)delete cart[k];$('#note').value='';renderCart();
+});
+const ST=[['nuevo','Recibido'],['cocina','En cocina'],['listo','Listo'],['en_camino','En camino'],['entregado','Entregado']];
+$('#trackForm').addEventListener('submit',async e=>{
+ e.preventDefault();const out=$('#tOut');
+ if(!val('#tCode')||!val('#tPhone')){out.textContent='Escribe tu código y tu celular.';return}
+ if(!sb){out.textContent='Sin conexión por ahora.';return}
+ out.textContent='Buscando…';
+ const {data,error}=await sb.rpc('estado_pedido',{p_codigo:val('#tCode'),p_celular:val('#tPhone')});
+ if(error||!data||!data.length){out.textContent='No encontramos ese pedido. Revisa el código y el celular.';return}
+ const p=data[0];
+ if(p.estado==='cancelado'){out.textContent=`El pedido ${p.codigo} fue cancelado. Escríbenos por WhatsApp.`;return}
+ const st=ST.filter(x=>p.tipo==='Delivery'||x[0]!=='en_camino');const i=st.findIndex(x=>x[0]===p.estado);
+ out.innerHTML=`<b>${esc(p.codigo)}</b> · ${esc(p.tipo)}<ol>${st.map((x,j)=>`<li class="${j<=i?'on':''}">${x[1]}</li>`).join('')}</ol>`;
+});
+try{const u=JSON.parse(localStorage.getItem('teresitaUltimo')||'null');if(u){$('#tCode').value=u.codigo;$('#tPhone').value=u.cel}}catch(x){}
+const d=new Date();$('#date').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+/* nav */
+const nav=$('#nav'),links=$('#links'),burger=$('#burger');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+/* motion: parallax beach, solid nav, logo tilt */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bg=$('#bg'),logo=$('#logo'),hero=$('#inicio');let ticking=false;
+const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;nav.classList.toggle('solid',y>40);if(!still&&y<1000)bg.style.setProperty('--py',(y*.35).toFixed(1)+'px');ticking=false})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(!still)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();logo.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');logo.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')});
+hero.addEventListener('pointerleave',()=>{logo.style.setProperty('--rx','0deg');logo.style.setProperty('--ry','0deg')});
+
+/* start */
+try{const s=JSON.parse(localStorage.getItem('teresitaCart')||'null');if(s&&!s.comboDisc)Object.assign(cart,s.cart)}catch(e){}
+renderTabs();renderGrid();renderCart();
+}
+</script>
+</body>
+</html>

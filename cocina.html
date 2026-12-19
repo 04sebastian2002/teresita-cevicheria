@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Comandas Teresita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a kitchen ticket rail, fast to read from a metre away
+   IDEA the comanda rail: paper tickets clipped in columns, moved left to right as the dish advances
+   PICTURE the board itself, four columns of live tickets
+   COLOUR navy #10357a bar, pink #e8157b for new orders, sea #0f8f8c ready, sand paper tickets
+   TYPE Baloo 2 + Nunito
+   LAYOUT laptop: top bar with counts, four columns; phone: one column per tab */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f8,#071a2e);--ink:light-dark(#0f2547,#eaf3fb);--mute:light-dark(#55667f,#a8bdd3);--paper:light-dark(#ffffff,#0e2742);--line:light-dark(#dbe4ee,#1f3a5a);--pink:#e8157b;--navy:#10357a;--sea:#0f8f8c;--sky:#3fa9dd;--amber:#f2a400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;line-height:1.1;margin:0}
+button,input,select{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:0;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.b-pink{background:var(--pink);color:#fff}.b-navy{background:var(--navy);color:#fff}.b-sea{background:var(--sea);color:#fff}
+.b-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.b-amber{background:var(--amber);color:#2a1a00}
+/* login */
+.login{min-height:100%;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#0f8f8c,#10357a)}
+.lbox{background:#fff;color:#0f2547;border-radius:24px;padding:30px;width:100%;max-width:380px;box-shadow:0 30px 60px -30px #000a}
+.lbox img{width:150px;height:auto;margin:0 auto 10px;display:block}
+.lbox h1{text-align:center;font-size:28px;margin-bottom:16px;color:var(--navy)}
+.lbox label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.lbox input{width:100%;min-height:48px;border:2px solid #d8e0ea;border-radius:12px;padding:0 12px;font-size:16px;color:#0f2547;background:#fff}
+.lbox .btn{width:100%;margin-top:18px}
+.err{color:#c0123f;font-weight:700;min-height:1.4em;margin-top:10px}
+/* app */
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(2vw,12px)}
+.top img{height:44px;width:auto}
+.top h1{font-size:24px}
+.kpis{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto;align-items:center}
+.kpi{white-space:nowrap;color:#c8d6f0}
+.kpi b{font:800 20px "Baloo 2",sans-serif;color:#fff;margin-right:4px}
+.clock{font:800 20px "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.live{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:#ffffff1a}
+.live i{width:9px;height:9px;border-radius:50%;background:#9aa9c0}
+.live.on i{background:#3ddc84;box-shadow:0 0 0 0 #3ddc84;animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px #3ddc8400}}
+.top .btn{min-height:38px;padding:0 12px;background:#ffffff1a;color:#fff}
+.tabs{display:flex;gap:6px;padding:12px max(2vw,12px) 0;flex-wrap:wrap}
+.tabs button{min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs .n{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:#fff;font-size:12px;margin-left:6px;padding:0 6px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px max(2vw,12px) 24px;align-items:start}
+.col{background:color-mix(in srgb,var(--paper) 55%,transparent);border-radius:18px;padding:10px;min-height:200px}
+.col h2{font-size:18px;display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px}
+.col h2 span{font-size:14px;color:var(--mute);font-family:Nunito}
+.col.c-nuevo h2{color:var(--pink)}.col.c-cocina h2{color:var(--amber)}.col.c-listo h2{color:var(--sea)}
+.stack{display:grid;gap:10px}
+.empty{color:var(--mute);text-align:center;padding:24px 8px;font-size:14px}
+.tk{background:var(--paper);border-radius:14px;padding:12px 14px 14px;box-shadow:0 1px 0 var(--line),0 10px 22px -18px #0f2547;border-top:6px solid var(--navy);position:relative}
+.tk.nuevo{border-top-color:var(--pink)}.tk.cocina{border-top-color:var(--amber)}.tk.listo{border-top-color:var(--sea)}.tk.en_camino{border-top-color:var(--sky)}
+.tk.fresh{animation:flash 1s 3}
+@keyframes flash{50%{box-shadow:0 0 0 4px var(--pink)}}
+.th{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.th b{font:800 22px "Baloo 2",sans-serif}
+.ago{font-size:13px;color:var(--mute);white-space:nowrap}
+.ago.late{color:#d2153f;font-weight:800}
+.tipo{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:#e6f0fb;color:var(--navy);margin:4px 0 6px}
+.tipo.Delivery{background:#ffe0ef;color:#a50a55}.tipo.Reservar{background:#dff5f3;color:#0a6f78}
+.who{font-weight:800}
+.who a{color:var(--sea);font-weight:700;text-decoration:none;white-space:nowrap}
+.addr{font-size:14px;color:var(--mute)}
+.items{list-style:none;padding:8px 0;margin:8px 0;border-block:1px dashed var(--line);display:grid;gap:3px}
+.items li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px;font-size:16px}
+.items .q{font-weight:800;color:var(--pink)}
+.items .p{color:var(--mute);font-size:14px;white-space:nowrap}
+.extra{font-size:14px;margin:2px 0}
+.extra b{color:var(--ink)}
+.note{background:#fff4c4;color:#5a4300;border-radius:8px;padding:6px 8px;font-size:14px;font-weight:700;margin-top:6px}
+.tot{display:flex;justify-content:space-between;font:800 18px "Baloo 2",sans-serif;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{min-height:40px;padding:0 12px;font-size:14px}
+.acts .main{flex:1}
+.ask{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.list{padding:12px max(2vw,12px) 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.sec{grid-column:1/-1;font-size:20px;margin-top:8px}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.kpis{margin-left:0;width:100%}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);background:var(--pink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .3s;z-index:30;visibility:hidden;box-shadow:0 12px 30px -10px #0008;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.hide{display:none!important}
+#print{display:none}
+@media print{
+ body *{visibility:hidden}
+ #print,#print *{visibility:visible}
+ #print{display:block;position:absolute;left:0;top:0;width:72mm;font:12pt/1.35 "Courier New",monospace;color:#000;background:#fff}
+ #print h2{font:bold 16pt "Courier New",monospace;text-align:center}
+ #print hr{border:0;border-top:1px dashed #000;margin:6px 0}
+ #print table{width:100%;border-collapse:collapse}
+ #print td{vertical-align:top;padding:1px 0}
+ #print .r{text-align:right;white-space:nowrap}
+ @page{size:80mm auto;margin:4mm}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <form class="lbox" id="lform">
+    <img src="logo-sm.webp" alt="Teresita Cevichería Restobar" width="180" height="164">
+    <h1>Panel de comandas</h1>
+    <label for="email">Correo del personal</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="pass">Contraseña</label>
+    <input id="pass" type="password" autocomplete="current-password" required>
+    <button class="btn b-pink" type="submit" id="lbtn">Entrar</button>
+    <div class="err" id="lerr" role="alert"></div>
+  </form>
+</section>
+
+<section id="app" class="hide">
+  <header class="top">
+    <img src="logo-sm.webp" alt="Teresita" width="180" height="164">
+    <h1>Comandas</h1>
+    <span class="live" id="live"><i></i><span id="liveTxt">Conectando…</span></span>
+    <div class="kpis">
+      <span class="kpi"><b id="kHoy">0</b>pedidos hoy</span>
+      <span class="kpi"><b id="kVentas">S/ 0</b>vendido hoy</span>
+      <span class="kpi"><b id="kRes">0</b>reservas hoy</span>
+      <span class="clock" id="clock">--:--</span>
+      <button class="btn" type="button" id="sound" aria-pressed="true">🔔 Sonido</button>
+      <button class="btn" type="button" id="logout">Salir</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs" aria-label="Vistas">
+    <button type="button" data-v="board" aria-pressed="true">Pedidos<span class="n" id="nNew">0</span></button>
+    <button type="button" data-v="res" aria-pressed="false">Reservas</button>
+    <button type="button" data-v="hist" aria-pressed="false">Entregados hoy</button>
+  </nav>
+  <main>
+    <div class="board" id="board"></div>
+    <div class="list hide" id="res"></div>
+    <div class="list hide" id="hist"></div>
+  </main>
+</section>
+<div id="print"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const SB_URL='https://mrupxpqdncpkoifenhbw.supabase.co';
+const SB_KEY='sb_publishable_bBZpKnqu5StI1FqW5mk2zA_9si4sYgr';
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'S/ '+Number(v||0).toFixed(2);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),3000)};
+
+const COLS=[['nuevo','Nuevos'],['cocina','En cocina'],['listo','Listos'],['en_camino','En camino']];
+const NEXT={nuevo:['cocina','Pasar a cocina','b-amber'],cocina:['listo','Marcar listo','b-sea'],listo:[null,null,null],en_camino:['entregado','Entregado','b-navy']};
+const orders=new Map();
+let view='board',soundOn=true,channel=null,asking=null;
+const fresh=new Set();
+
+/* sound: three short beeps, no file needed */
+let ac=null;
+const beep=()=>{if(!soundOn)return;try{ac=ac||new AudioContext();[0,.25,.5].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=t===.5?1320:880;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.4,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+.2);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.22)})}catch(e){}};
+$('#sound').addEventListener('click',()=>{soundOn=!soundOn;$('#sound').setAttribute('aria-pressed',soundOn);$('#sound').textContent=soundOn?'🔔 Sonido':'🔕 Silencio';if(soundOn){ac=ac||new AudioContext();ac.resume()}});
+
+const ago=iso=>{const m=Math.floor((Date.now()-new Date(iso))/60000);return m<1?'ahora':m<60?`hace ${m} min`:`hace ${Math.floor(m/60)} h ${m%60} min`};
+const waLink=(cel,txt)=>{let n=String(cel).replace(/\D/g,'');if(n.length===9)n='51'+n;return `https://wa.me/${n}?text=${encodeURIComponent(txt)}`};
+
+const ticket=o=>{
+ const st=o.estado,nx=NEXT[st]||[];
+ const late=(Date.now()-new Date(o.creado))/60000>(st==='nuevo'?5:25)&&['nuevo','cocina'].includes(st);
+ let main='';
+ if(st==='listo')main=o.tipo==='Delivery'?`<button class="btn b-pink main" data-to="en_camino" data-id="${o.id}">Salió el delivery</button>`:`<button class="btn b-navy main" data-to="entregado" data-id="${o.id}">Entregado</button>`;
+ else if(nx[0])main=`<button class="btn ${nx[2]} main" data-to="${nx[0]}" data-id="${o.id}">${nx[1]}</button>`;
+ const res=o.tipo==='Reservar mesa';
+ const msg=`Hola ${o.nombre}, te escribimos de Teresita Cevichería por tu ${res?'reserva':'pedido'} ${o.codigo}.`;
+ return `<article class="tk ${st}${fresh.has(o.id)?' fresh':''}">
+  <div class="th"><b>${esc(o.codigo)}</b><span class="ago${late?' late':''}">${hm(new Date(o.creado))} · ${ago(o.creado)}</span></div>
+  <span class="tipo ${esc(o.tipo.split(' ')[0])}">${esc(o.tipo)}</span>
+  <div class="who">${esc(o.nombre)} · <a href="${waLink(o.celular,msg)}" target="_blank" rel="noopener">${esc(o.celular)}</a></div>
+  ${o.direccion?`<div class="addr">📍 ${esc(o.direccion)}</div>`:''}
+  ${res?`<div class="extra">Mesa para <b>${esc(o.personas)}</b> · <b>${esc(o.fecha_reserva)}</b> a las <b>${esc(String(o.hora_reserva||'').slice(0,5))}</b></div>`:''}
+  ${(o.items||[]).length?`<ul class="items">${o.items.map(i=>`<li><span class="q">${Number(i.q)}×</span><span>${esc(i.n)}</span><span class="p">${money(i.p*i.q)}</span></li>`).join('')}</ul>`:''}
+  ${o.picante&&o.picante!=='Normal'?`<div class="extra">Picante: <b>${esc(o.picante)}</b></div>`:''}
+  ${o.nota?`<div class="note">${esc(o.nota)}</div>`:''}
+  ${Number(o.total)>0?`<div class="tot"><span>Total</span><span>${money(o.total)}</span></div>`:''}
+  <div class="acts">${main}<button class="btn b-ghost" data-print="${o.id}">Imprimir</button>${['entregado','cancelado'].includes(st)?'':`<button class="btn b-ghost" data-cancel="${o.id}" aria-label="Cancelar pedido ${esc(o.codigo)}">✕</button>`}</div>
+  ${asking===o.id?`<div class="ask">¿Cancelar ${esc(o.codigo)}? <button class="btn b-pink" data-to="cancelado" data-id="${o.id}">Sí, cancelar</button><button class="btn b-ghost" data-keep="1">No</button></div>`:''}
+ </article>`};
+
+const render=()=>{
+ const all=[...orders.values()].sort((a,b)=>new Date(a.creado)-new Date(b.creado));
+ const today=ymd(new Date());
+ const isToday=o=>ymd(new Date(o.creado))===today;
+ const active=all.filter(o=>COLS.some(c=>c[0]===o.estado)&&!(o.tipo==='Reservar mesa'&&!(o.items||[]).length));
+ $('#board').innerHTML=COLS.map(([k,t])=>{const list=active.filter(o=>o.estado===k);return `<section class="col c-${k}"><h2>${t}<span>${list.length}</span></h2><div class="stack">${list.length?list.map(ticket).join(''):`<div class="empty">${k==='nuevo'?'Esperando pedidos…':'Nada aquí'}</div>`}</div></section>`}).join('');
+ const reservas=all.filter(o=>o.tipo==='Reservar mesa'&&o.estado!=='cancelado'&&o.fecha_reserva>=today).sort((a,b)=>(a.fecha_reserva+a.hora_reserva).localeCompare(b.fecha_reserva+b.hora_reserva));
+ const byDay={};reservas.forEach(o=>(byDay[o.fecha_reserva]=byDay[o.fecha_reserva]||[]).push(o));
+ $('#res').innerHTML=reservas.length?Object.entries(byDay).map(([d,l])=>`<h2 class="sec">${d===today?'Hoy':esc(d)} · ${l.length} reserva${l.length>1?'s':''}</h2>${l.map(ticket).join('')}`).join(''):'<div class="empty">No hay reservas próximas.</div>';
+ const hist=all.filter(o=>['entregado','cancelado'].includes(o.estado)&&isToday(o)).reverse();
+ $('#hist').innerHTML=hist.length?hist.map(ticket).join(''):'<div class="empty">Todavía no hay pedidos entregados hoy.</div>';
+ const hoy=all.filter(o=>isToday(o)&&o.estado!=='cancelado');
+ $('#kHoy').textContent=hoy.filter(o=>(o.items||[]).length).length;
+ $('#kVentas').textContent=money(hoy.reduce((s,o)=>s+Number(o.total||0),0)).replace('.00','');
+ $('#kRes').textContent=reservas.filter(o=>o.fecha_reserva===today).length;
+ $('#nNew').textContent=active.filter(o=>o.estado==='nuevo').length;
+};
+const show=v=>{view=v;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));['board','res','hist'].forEach(id=>$('#'+id).classList.toggle('hide',id!==v))};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+
+const printTicket=o=>{
+ $('#print').innerHTML=`<h2>TERESITA</h2><div style="text-align:center">Cevichería - Restobar</div><hr>
+ <div><b>${esc(o.codigo)}</b> · ${esc(o.tipo)}</div><div>${new Date(o.creado).toLocaleString('es-PE')}</div>
+ <div>Cliente: ${esc(o.nombre)}</div><div>Cel: ${esc(o.celular)}</div>
+ ${o.direccion?`<div>Dir: ${esc(o.direccion)}</div>`:''}
+ ${o.tipo==='Reservar mesa'?`<div>Reserva: ${esc(o.fecha_reserva)} ${esc(String(o.hora_reserva||'').slice(0,5))} · ${esc(o.personas)} pers.</div>`:''}<hr>
+ <table>${(o.items||[]).map(i=>`<tr><td>${Number(i.q)} x ${esc(i.n)}</td><td class="r">${Number(i.p*i.q).toFixed(2)}</td></tr>`).join('')}</table>
+ ${o.picante?`<div>Picante: ${esc(o.picante)}</div>`:''}${o.nota?`<div>NOTA: ${esc(o.nota)}</div>`:''}<hr>
+ <table><tr><td><b>TOTAL</b></td><td class="r"><b>${money(o.total)}</b></td></tr></table><hr><div style="text-align:center">¡Gracias por su preferencia!</div>`;
+ window.print();
+};
+
+document.addEventListener('click',async e=>{
+ const p=e.target.closest('[data-print]');if(p){printTicket(orders.get(Number(p.dataset.print)));return}
+ const c=e.target.closest('[data-cancel]');if(c){asking=Number(c.dataset.cancel);render();return}
+ if(e.target.closest('[data-keep]')){asking=null;render();return}
+ const t=e.target.closest('[data-to]');if(!t)return;
+ const id=Number(t.dataset.id),to=t.dataset.to,o=orders.get(id);if(!o)return;
+ const prev=o.estado;o.estado=to;asking=null;fresh.delete(id);render();
+ const {error}=await sb.from('pedidos').update({estado:to}).eq('id',id);
+ if(error){o.estado=prev;render();toast('No se pudo actualizar: '+error.message)}
+});
+
+const load=async()=>{
+ const since=new Date();since.setDate(since.getDate()-1);since.setHours(0,0,0,0);
+ const {data,error}=await sb.from('pedidos').select('*').or(`creado.gte.${since.toISOString()},fecha_reserva.gte.${ymd(new Date())},estado.in.(nuevo,cocina,listo,en_camino)`).order('creado').limit(500);
+ if(error){toast('Error cargando pedidos: '+error.message);return}
+ orders.clear();data.forEach(o=>orders.set(o.id,o));render();
+};
+const live=(on,txt)=>{$('#live').classList.toggle('on',on);$('#liveTxt').textContent=txt};
+const subscribe=()=>{
+ if(channel)sb.removeChannel(channel);
+ channel=sb.channel('pedidos-cocina').on('postgres_changes',{event:'*',schema:'public',table:'pedidos'},pl=>{
+  if(pl.eventType==='INSERT'){const o=pl.new;orders.set(o.id,o);fresh.add(o.id);setTimeout(()=>{fresh.delete(o.id)},4000);beep();toast(`Nuevo ${o.tipo==='Reservar mesa'?'reserva':'pedido'} ${o.codigo} · ${o.nombre}`);
+   try{if(Notification.permission==='granted')new Notification('Nuevo pedido '+o.codigo,{body:`${o.tipo} · ${o.nombre}`})}catch(x){}}
+  else if(pl.eventType==='UPDATE')orders.set(pl.new.id,pl.new);
+  else if(pl.eventType==='DELETE')orders.delete(pl.old.id);
+  render();
+ }).subscribe(s=>{if(s==='SUBSCRIBED'){live(true,'En vivo');load()}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED')live(false,'Reconectando…')});
+};
+
+const enter=async session=>{
+ if(!session){$('#login').classList.remove('hide');$('#app').classList.add('hide');return}
+ const {data:ok,error}=await sb.rpc('es_personal');
+ if(error||!ok){await sb.auth.signOut();$('#lerr').textContent='Esta cuenta no está autorizada como personal de Teresita.';return}
+ $('#login').classList.add('hide');$('#app').classList.remove('hide');
+ sb.realtime.setAuth(session.access_token);
+ subscribe();
+ try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(x){}
+};
+$('#lform').addEventListener('submit',async e=>{
+ e.preventDefault();$('#lerr').textContent='';$('#lbtn').disabled=true;$('#lbtn').textContent='Entrando…';
+ const {data,error}=await sb.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#pass').value});
+ $('#lbtn').disabled=false;$('#lbtn').textContent='Entrar';
+ if(error){$('#lerr').textContent='Correo o contraseña incorrectos.';return}
+ try{ac=ac||new AudioContext()}catch(x){}
+ enter(data.session);
+});
+$('#logout').addEventListener('click',async()=>{if(channel)sb.removeChannel(channel);await sb.auth.signOut();location.reload()});
+sb.auth.onAuthStateChange((ev,session)=>{if(ev==='TOKEN_REFRESHED'&&session)sb.realtime.setAuth(session.access_token)});
+sb.auth.getSession().then(({data})=>enter(data.session));
+
+/* clock + refresh "hace X min" + resync when tab wakes */
+const tick=()=>{$('#clock').textContent=hm(new Date())};tick();
+setInterval(()=>{tick();if(!$('#app').classList.contains('hide'))render()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#app').classList.contains('hide'))load()});
+}
+</script>
+</body>
+</html>
