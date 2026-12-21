@@ -220,19 +220,25 @@ nav.solid .brand img{top:6px;animation:none}
 .hours span:nth-child(even){white-space:nowrap;font-weight:800}
 @media(max-width:860px){.igrid{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--navy);color:#c8d6f0;font-size:15px;position:relative}
-footer svg.top{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px}
+.fwaves{position:absolute;left:0;right:0;top:-46px;height:52px;overflow:hidden;pointer-events:none}
+.fwaves svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wave var(--wd) linear infinite}
+.fwaves .w1{opacity:.45;height:52px;--wd:14s;animation-direction:reverse}
+.fwaves .w2{height:42px;--wd:9s}
+@keyframes wave{to{transform:translateX(-50%)}}
+@media(max-width:760px){.fish{width:calc(var(--s)*.6)}.fish svg{opacity:calc(var(--o)*.45)}}
+@media(prefers-reduced-motion:reduce){.fwaves svg{animation:none}}
 .fishes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .fish{position:absolute;left:0;top:var(--y);width:var(--s);animation:swimR var(--d) linear var(--dl) infinite}
 .fish.l{animation-name:swimL}
 .fish>i{display:block;animation:bob calc(var(--d)/6) ease-in-out infinite alternate}
 .fish svg{display:block;width:100%;height:auto;overflow:visible;opacity:var(--o)}
 .fish.l svg{transform:scaleX(-1)}
-.fish .tail{transform-box:view-box;transform-origin:24px 25px;animation:tail var(--t,.5s) ease-in-out infinite alternate}
-.fish .fin{transform-box:view-box;transform-origin:56px 30px;animation:tail calc(var(--t,.5s)*1.3) ease-in-out infinite alternate-reverse}
-@keyframes swimR{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 40px))}}
-@keyframes swimL{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-160px)}}
+.fish .tail{transform-box:view-box;animation:tail var(--t,.5s) ease-in-out infinite alternate}
+.fish .fin{transform-box:view-box;animation:tail calc(var(--t,.5s)*1.3) ease-in-out infinite alternate-reverse}
+@keyframes swimR{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 40px))}}
+@keyframes swimL{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-280px)}}
 @keyframes bob{from{transform:translateY(-7px) rotate(-2deg)}to{transform:translateY(7px) rotate(2deg)}}
-@keyframes tail{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes tail{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @media(prefers-reduced-motion:reduce){.fish,.fish>i,.fish .tail,.fish .fin{animation:none}.fish{transform:translateX(var(--x0))}}
 footer .wrap{position:relative;z-index:1}
 .fgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 44px;align-items:center;padding-top:30px;padding-bottom:30px}
@@ -407,7 +413,7 @@ footer .wrap{position:relative;z-index:1}
 </section>
 
 <footer class="band">
-  <svg class="top" viewBox="0 0 1600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V20q100-24 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0V40z" fill="#10357a"/></svg>
+  <div class="fwaves" aria-hidden="true"><svg class="w1" viewBox="0 0 3200 48" preserveAspectRatio="none"><path d="M0 48V24q100 -26 200 0t200 0q100 -26 200 0t200 0q100 -26 200 0t200 0q100 -26 200 0t200 0q100 -26 200 0t200 0q100 -26 200 0t200 0q100 -26 200 0t200 0q100 -26 200 0t200 0V48z" fill="#3f78c9"/></svg><svg class="w2" viewBox="0 0 3200 48" preserveAspectRatio="none"><path d="M0 48V24q100 -22 200 0t200 0q100 -22 200 0t200 0q100 -22 200 0t200 0q100 -22 200 0t200 0q100 -22 200 0t200 0q100 -22 200 0t200 0q100 -22 200 0t200 0q100 -22 200 0t200 0V48z" fill="#10357a"/></svg></div>
   <div class="fishes" id="fishes" aria-hidden="true"></div>
   <div class="wrap fgrid">
     <a class="fbrand" href="#inicio"><img src="logo-sm.webp" alt="Teresita Cevichería Restobar" width="180" height="164"></a>
@@ -694,12 +700,26 @@ if(!stillB&&$('#crabs').animate){
 
 /* white fish silhouettes swimming across the footer */
 (()=>{const box=document.getElementById('fishes');if(!box)return;
+ // Amazonian species, facing right in a 200x80 box: [name, body, tail joint x,y, pectoral joint x,y, eye x,y]
+ const T=(x,y)=>`style="transform-origin:${x}px ${y}px"`;
  const shapes=[
-  `<path d="M24 25 C34 8 62 5 80 16 C88 20 95 25 95 25 C95 25 88 30 80 34 C62 45 34 42 24 25Z"/><path d="M50 9 C56 1 66 3 70 12Z"/><g class="tail"><path d="M26 25 L5 9 C10 19 10 31 5 41Z"/></g><g class="fin"><path d="M56 30 C54 38 48 41 44 40 C48 36 50 33 56 30Z"/></g>`,
-  `<path d="M24 25 C36 15 66 13 86 20 C92 22 96 25 96 25 C96 25 92 28 86 30 C66 37 36 35 24 25Z"/><g class="tail"><path d="M26 25 L8 15 L12 25 L8 35Z"/></g><g class="fin"><path d="M56 30 L48 36 L52 30Z"/></g>`,
-  `<path d="M24 25 C30 2 64 -2 82 14 C90 20 95 25 95 25 C95 25 90 30 82 36 C64 52 30 48 24 25Z"/><path d="M40 7 C48 -6 66 -4 72 8Z"/><path d="M44 43 C50 52 62 52 66 42Z"/><g class="tail"><path d="M26 25 L6 6 C12 18 12 32 6 44Z"/></g>`];
- const F=[[.06,74,38,.8,0,0],[.15,46,30,.6,1,-9],[.20,40,30,.55,1,-11],[.11,36,30,.5,1,-13],[.88,96,46,.75,0,-20],[.80,58,34,.6,1,-4],[.24,30,26,.45,0,-12],[.93,40,40,.55,0,-30],[.03,34,28,.45,1,-26],[.84,118,58,.7,1,-40]];
- box.innerHTML=F.map(([y,s,d,o,l,dl],i)=>`<div class="fish${l?' l':''}" style="--y:${y*100}%;--s:${s}px;--d:${d}s;--dl:${dl}s;--o:${o};--t:${(.35+s/300).toFixed(2)}s;--x0:${(i*11)%90}vw"><i><svg viewBox="0 0 100 50" fill="#fff">${shapes[i%3]}<circle cx="84" cy="21" r="2.2" fill="#10357a"/></svg></i></div>`).join('');
+  // paiche (arapaima): long torpedo, fins set far back, rounded paddle tail
+  `<path d="M40 40 C60 24 120 20 170 28 C184 31 194 36 196 40 C194 44 184 48 170 50 C120 58 60 56 40 40Z"/><path d="M50 33 C58 19 76 21 82 31Z"/><path d="M50 47 C58 61 76 59 82 49Z"/>
+   <g class="tail" ${T(44,40)}><path d="M44 40 C32 20 8 20 4 40 C8 60 32 60 44 40Z"/></g><g class="fin" ${T(150,47)}><path d="M150 47 C146 58 134 62 128 60Z"/></g><circle cx="182" cy="36" r="2.6" fill="#10357a"/>`,
+  // piraña / gamitana: deep body, underbite, forked tail
+  `<path d="M60 40 C70 6 130 2 160 18 C176 26 184 38 182 46 L175 48 L182 52 C176 66 150 76 120 74 C90 72 70 62 60 40Z"/><path d="M108 11 C116 -1 132 1 136 12Z"/><path d="M76 24 C78 17 88 17 89 23Z"/><path d="M88 68 C94 80 110 80 114 71Z"/>
+   <g class="tail" ${T(62,40)}><path d="M62 40 L30 12 C40 30 40 50 30 68Z"/></g><g class="fin" ${T(150,48)}><path d="M150 48 C146 58 136 62 132 60Z"/></g><circle cx="160" cy="28" r="3.2" fill="#10357a"/>`,
+  // arahuana (arowana): long ribbon body, upturned mouth with barbels, long rear fins
+  `<path d="M44 40 C60 28 130 24 176 28 C186 29 194 26 198 22 C196 32 192 40 184 44 C150 54 80 54 44 40Z"/><path d="M48 35 C58 21 92 21 104 31Z"/><path d="M48 45 C62 63 102 61 112 50Z"/>
+   <path d="M197 23 L210 14 M197 25 L212 21" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+   <g class="tail" ${T(46,40)}><path d="M46 40 C38 28 24 28 18 40 C24 52 38 52 46 40Z"/></g><g class="fin" ${T(160,44)}><path d="M160 44 C156 54 146 58 140 56Z"/></g><circle cx="184" cy="31" r="2.4" fill="#10357a"/>`,
+  // doncella (zúngaro catfish): flat head, long whiskers, forked tail
+  `<path d="M44 40 C64 26 130 24 170 30 C186 33 196 38 196 42 C192 48 180 50 168 50 C130 56 64 54 44 40Z"/><path d="M118 29 C122 13 138 13 141 29Z"/><path d="M68 31 C74 24 92 24 96 31Z"/><path d="M72 49 C80 58 96 58 102 50Z"/>
+   <path d="M194 41 C212 38 226 46 236 58 M190 46 C204 53 212 62 214 74 M194 44 C206 46 214 50 220 56" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+   <g class="tail" ${T(46,40)}><path d="M46 40 L14 16 C24 32 24 48 14 64Z"/></g><g class="fin" ${T(160,47)}><path d="M160 47 C154 58 142 62 136 60Z"/></g><circle cx="178" cy="36" r="2.4" fill="#10357a"/>`];
+ // [top, width px, seconds to cross, opacity, swims left?, delay s, species]
+ const F=[[.04,230,62,.85,0,0,0],[.16,120,40,.7,1,-12,1],[.20,104,38,.6,1,-16,1],[.08,170,52,.75,1,-30,2],[.78,250,70,.85,0,-35,3],[.76,130,44,.7,1,-6,1],[.22,150,50,.6,0,-24,2],[.80,190,58,.75,1,-48,0]];
+ box.innerHTML=F.map(([y,s,d,o,l,dl,k],i)=>`<div class="fish${l?' l':''}" style="--y:${y*100}%;--s:${s}px;--d:${d}s;--dl:${dl}s;--o:${o};--t:${(.45+s/400).toFixed(2)}s;--x0:${(i*13)%85}vw"><i><svg viewBox="0 0 200 80" fill="#fff">${shapes[k]}</svg></i></div>`).join('');
 })();
 /* motion: parallax beach, solid nav, logo tilt */
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
