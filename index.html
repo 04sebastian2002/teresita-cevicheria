@@ -233,8 +233,6 @@ footer{background:var(--navy);color:#c8d6f0;font-size:15px;position:relative}
 .fish>i{display:block;animation:bob calc(var(--d)/6) ease-in-out infinite alternate}
 .fish svg{display:block;width:100%;height:auto;overflow:visible;opacity:var(--o)}
 .fish.l svg{transform:scaleX(-1)}
-.fish.ray svg{transform:perspective(380px) rotateX(64deg) rotateY(-8deg)}
-.fish.l.ray svg{transform:perspective(380px) rotateX(64deg) rotateY(-8deg) scaleX(-1)}
 .fish .tail{transform-box:view-box;animation:tail var(--t,.5s) ease-in-out infinite alternate}
 .fish .fin{transform-box:view-box;animation:tail calc(var(--t,.5s)*1.3) ease-in-out infinite alternate-reverse}
 @keyframes swimR{from{transform:translateX(-480px)}to{transform:translateX(calc(100vw + 40px))}}
@@ -727,17 +725,10 @@ if(!stillB&&$('#crabs').animate){
    <g class="tail" ${T(82,40)}><path d="M82 40 L58 24 C63 34 63 46 58 56Z"/></g><path d="M118 24 L116 58 M136 28 L134 54" stroke="#10357a" stroke-width="3" opacity=".25"/><circle cx="156" cy="36" r="2.6" fill="#10357a"/>`,
   // carachama (armoured catfish): sail dorsal, flat belly, spiny fins
   `<path d="M50 44 C70 30 140 26 176 36 C188 40 194 46 192 52 C170 56 80 56 50 44Z"/><path d="M100 31 C106 8 140 4 152 31Z"/><path d="M70 36 C76 30 86 30 88 35Z"/><path d="M186 52 L194 58 L182 56Z"/>
-   <g class="tail" ${T(52,44)}><path d="M52 44 L22 24 C30 38 30 50 22 66Z"/></g><g class="fin" ${T(160,52)}><path d="M160 52 L144 66 L150 52Z"/></g><path d="M80 42 L170 38" stroke="#10357a" stroke-width="1.2" stroke-dasharray="3 6" opacity=".35"/><circle cx="174" cy="40" r="2.4" fill="#10357a"/>`,
-  // raya de río (freshwater stingray), seen from above: undulating disc, eyespots, whip tail
-  `<path d="M162 40 C162 18 136 6 110 6 C84 6 58 18 58 40 C58 62 84 74 110 74 C136 74 162 62 162 40Z"><animate attributeName="d" dur="2.6s" repeatCount="indefinite" values="M162 40 C162 18 136 6 110 6 C84 6 58 18 58 40 C58 62 84 74 110 74 C136 74 162 62 162 40Z;M162 40 C165 20 140 1 110 9 C82 2 55 20 58 40 C55 60 82 78 110 71 C140 79 165 60 162 40Z;M162 40 C160 17 134 9 110 4 C86 10 60 17 58 40 C60 63 86 70 110 76 C134 71 160 63 162 40Z;M162 40 C162 18 136 6 110 6 C84 6 58 18 58 40 C58 62 84 74 110 74 C136 74 162 62 162 40Z"/></path>
-   <path d="M66 30 C58 30 54 36 56 40 C54 44 58 50 66 50Z"/>
-   <g class="tail" ${T(58,40)}><path d="M60 37.5 L8 39.4 L2 40 L8 40.6 L60 42.5Z"/><path d="M34 38.5 L26 35 L28 39Z"/></g>
-   <g fill="#10357a" opacity=".28"><circle cx="92" cy="26" r="4"/><circle cx="118" cy="20" r="3.4"/><circle cx="128" cy="42" r="4.4"/><circle cx="100" cy="50" r="3.8"/><circle cx="84" cy="40" r="3"/><circle cx="116" cy="62" r="3.4"/><circle cx="140" cy="28" r="3"/><circle cx="142" cy="54" r="3"/></g>
-   <circle cx="146" cy="33" r="2.4" fill="#10357a"/><circle cx="146" cy="47" r="2.4" fill="#10357a"/>`];
+   <g class="tail" ${T(52,44)}><path d="M52 44 L22 24 C30 38 30 50 22 66Z"/></g><g class="fin" ${T(160,52)}><path d="M160 52 L144 66 L150 52Z"/></g><path d="M80 42 L170 38" stroke="#10357a" stroke-width="1.2" stroke-dasharray="3 6" opacity=".35"/><circle cx="174" cy="40" r="2.4" fill="#10357a"/>`];
  // [top, width px, seconds to cross, opacity, swims left?, delay s, species]
- const F=[[.01,300,70,.85,0,0,0],[.17,110,36,.5,1,-12,1],[.04,150,44,.65,1,-25,1],[.10,200,55,.75,1,-38,2],[.03,170,50,.7,0,-20,4],[.12,90,40,.6,0,-8,5],[.40,340,95,.22,0,-50,0],[.46,180,80,.2,1,-30,6],[.76,260,66,.85,0,-30,3],[.80,130,42,.65,1,-6,1],[.74,95,32,.5,0,-18,1],[.78,190,54,.7,1,-50,2],[.70,120,48,.65,1,-40,5],[.79,160,58,.7,0,-10,6],[.82,220,75,.8,0,-15,7],[.85,160,60,.65,1,-45,7]];
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- box.innerHTML=F.map(([y,s,d,o,l,dl,k],i)=>`<div class="fish${l?' l':''}${k==7?' ray':''}" style="--y:${y*100}%;--s:${s}px;--d:${d}s;--dl:${dl}s;--o:${o};--t:${(.45+s/400).toFixed(2)}s;--x0:${(i*13)%85}vw"><i><svg viewBox="0 0 200 80" fill="#fff">${still?shapes[k].replace(/<animate[^>]*\/>/g,''):shapes[k]}</svg></i></div>`).join('');
+ const F=[[.01,300,70,.85,0,0,0],[.17,110,36,.5,1,-12,1],[.04,150,44,.65,1,-25,1],[.10,200,55,.75,1,-38,2],[.03,170,50,.7,0,-20,4],[.12,90,40,.6,0,-8,5],[.40,340,95,.22,0,-50,0],[.46,180,80,.2,1,-30,6],[.76,260,66,.85,0,-30,3],[.80,130,42,.65,1,-6,1],[.74,95,32,.5,0,-18,1],[.78,190,54,.7,1,-50,2],[.70,120,48,.65,1,-40,5],[.79,160,58,.7,0,-10,6]];
+ box.innerHTML=F.map(([y,s,d,o,l,dl,k],i)=>`<div class="fish${l?' l':''}" style="--y:${y*100}%;--s:${s}px;--d:${d}s;--dl:${dl}s;--o:${o};--t:${(.45+s/400).toFixed(2)}s;--x0:${(i*13)%85}vw"><i><svg viewBox="0 0 200 80" fill="#fff">${shapes[k]}</svg></i></div>`).join('');
 })();
 /* motion: parallax beach, solid nav, logo tilt */
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
