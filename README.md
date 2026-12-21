@@ -35,3 +35,14 @@ En Supabase, **Table Editor** → tabla `platos`: cambia `precio`, o pon `activo
 ## Pendiente
 
 Los precios, la dirección, el horario y el número de WhatsApp (`51999555123`) son de ejemplo.
+
+## Pedidos desde la mesa
+
+- Cada mesa tiene su propio QR: abre `qr-mesas.html`, escribe cuántas mesas hay y presiona **Imprimir** (4 por hoja A4).
+- El QR de la mesa abre la web con `?mesa=N`: la carta muestra "Mesa N", el pedido no pide dirección y el celular es opcional.
+- En el panel de cocina el pedido aparece con **MESA N** en grande y el botón final es **Servido en la mesa**.
+- Si cambias la dirección de la web (por ejemplo, a un dominio propio), hay que volver a generar los QR.
+
+## Fotos de los platos
+
+Guarda cada foto como `img/platos/<id>.webp` (por ejemplo `img/platos/mixto.webp`) y agrega el id en `FOTOS` dentro de `index.html`.

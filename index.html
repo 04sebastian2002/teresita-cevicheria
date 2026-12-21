@@ -103,23 +103,52 @@ nav.solid .brand img{top:6px;animation:none}
 .tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer;transition:all .2s}
 .tabs button:hover{border-color:var(--pink);color:var(--pink)}
 .tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-/* dishes */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.dish{background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 18px 40px -28px #0f254799;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:pop .45s both}
-.dish:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 30px 50px -26px #0f2547aa}
-.ph{height:170px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2))}
-.ph svg{position:absolute;left:50%;bottom:-6px;width:210px;translate:-50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.dish:hover .ph svg{transform:scale(1.1) rotate(-5deg)}
-.ph::after{content:"";position:absolute;inset:0;background:url(lineart.png) right -40px top -10px/360px auto no-repeat;opacity:.35}
-.badge{position:absolute;top:12px;left:12px;z-index:1;background:#fff;color:var(--pink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 4px 10px -4px #0005}
-.dish .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.dish h3{color:var(--ink)}
+/* dishes: photo-first cards with a navy name ribbon and a price sticker */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px}
+.dish{position:relative;background:var(--card);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 22px 44px -30px #0f2547aa;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:pop .45s both}
+.dish:hover{transform:translateY(-8px);box-shadow:0 34px 56px -28px #0f2547bb}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--c1),var(--c2))}
+.ph::after{content:"";position:absolute;inset:0;background:url(lineart.png) right -40px top -10px/380px auto no-repeat;opacity:.3;pointer-events:none}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 55%,#0b1f4a66);pointer-events:none}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.ph svg{position:absolute;left:50%;bottom:6%;width:86%;translate:-50% 0;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 14px #0f254733)}
+.dish:hover .ph img{transform:scale(1.08)}
+.dish:hover .ph svg{transform:scale(1.08) rotate(-4deg)}
+.cat{position:absolute;top:14px;left:14px;z-index:2;background:#ffffffe6;color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.badge{position:absolute;top:46px;left:14px;z-index:2;background:#ffd23f;color:#5a3a00;font-weight:800;font-size:12.5px;padding:4px 12px;border-radius:999px;box-shadow:0 6px 14px -6px #0006}
+.ribbon-n{position:absolute;left:0;bottom:16px;z-index:2;max-width:80%;background:var(--navy);color:#fff;font:800 clamp(18px,1.6vw,21px)/1.15 "Baloo 2",sans-serif;padding:8px 26px 8px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);box-shadow:0 10px 20px -10px #000a}
+.ribbon-n::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--pink)}
+.sticker{position:absolute;top:12px;right:12px;z-index:2;width:78px;height:78px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-content:center;text-align:center;line-height:1;rotate:8deg;box-shadow:0 0 0 4px #fff,0 14px 26px -10px #a40a5299;transition:rotate .4s cubic-bezier(.3,1.6,.5,1),scale .4s cubic-bezier(.3,1.6,.5,1)}
+.sticker small{font-size:12px;font-weight:800;opacity:.9}
+.sticker b{font:800 27px/1 "Baloo 2",sans-serif}
+.dish:hover .sticker{rotate:-6deg;scale:1.08}
+.dish .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
 .dish p{margin:0;color:var(--mute);font-size:15px;flex:1}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.price{font:800 26px "Baloo 2",sans-serif;white-space:nowrap;color:var(--pink)}
-.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
-.add:hover{background:var(--pink);transform:scale(1.05)}
+.act{display:flex;align-items:center;gap:10px}
+.add{min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.dish .add{flex:1;display:flex;align-items:center;justify-content:center;gap:8px}
+.add:hover{background:var(--pink);transform:scale(1.03)}
 .add.ok{background:var(--sea)}
+.stp{flex:1;display:flex;align-items:center;justify-content:space-between;min-height:46px;border-radius:999px;background:#ffe3f0;color:var(--pink);padding:0 6px}
+.stp button{width:36px;height:36px;border-radius:50%;border:0;background:var(--pink);color:#fff;font:800 20px/1 Nunito;cursor:pointer}
+.stp b{font:800 17px Nunito}
+.feat{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.feat .ph{aspect-ratio:auto;min-height:330px}
+.feat .body{justify-content:center;padding:28px}
+.feat .body h3{font:800 32px/1.05 "Baloo 2",sans-serif;color:var(--ink)}
+.feat .body .kick{color:var(--pink);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.feat .body p{flex:0;font-size:16px}
+@media(max-width:760px){.feat{grid-column:auto;display:flex}.feat .ph{min-height:0;aspect-ratio:4/3}.feat .body{padding:16px 20px 20px}.feat .body h3{display:none}}
+/* sticky order bar (phone) */
+.cbar{position:fixed;left:50%;bottom:16px;z-index:25;width:min(560px,calc(100% - 24px));translate:-50% 140%;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--navy);color:#fff;box-shadow:0 18px 40px -14px #0b1f4acc;transition:translate .45s cubic-bezier(.2,.8,.2,1)}
+.cbar.on{translate:-50% 0}
+.cbar .mchip{background:#ffd23f;color:#4a3000;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.cbar .sum{flex:1;min-width:0;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar .sum b{font-size:16px}
+.cbar a{background:var(--pink);color:#fff;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:999px;white-space:nowrap}
+body.has-bar .fab{display:none}
+/* table welcome */
+.mwel .mcheck{font-size:46px;line-height:1}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
 /* restobar */
 .bar{background:linear-gradient(135deg,#0b2a63,var(--navy) 55%,#1a1f6e);color:#fff;overflow:hidden}
@@ -145,6 +174,7 @@ nav.solid .brand img{top:6px;animation:none}
 .combo{background:#fff;color:#0f2547;border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;transition:transform .35s}
 .combo:hover{transform:translateY(-8px) rotate(.6deg)}
 .combo.star{background:var(--pink);color:#fff}
+.price{font:800 26px "Baloo 2",sans-serif;white-space:nowrap;color:var(--pink)}
 .combo.star .price{color:#fff}
 .combo.star .old{color:#ffd0e6}
 .combo ul{margin:0;padding-left:20px;flex:1}
@@ -258,6 +288,7 @@ footer .wrap{position:relative;z-index:1}
 @media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.fdata div{justify-content:center}.fdata dt{min-width:0}.fbot{justify-content:center;text-align:center}}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160%);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .35s;z-index:30;white-space:nowrap;visibility:hidden;box-shadow:0 12px 30px -10px #0008}
 .toast.show{transform:translate(-50%,0);visibility:visible}
+body.has-bar .toast{bottom:90px}
 .fab{position:fixed;right:18px;bottom:18px;z-index:25;width:60px;height:60px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 12px 26px -8px #e8157bcc;transition:transform .2s}
 .fab:hover{transform:scale(1.08)}
 .fab b{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:var(--navy);font-size:13px;display:grid;place-items:center;padding:0 6px}
@@ -433,6 +464,7 @@ footer .wrap{position:relative;z-index:1}
   </div>
 </footer>
 <a class="fab" href="#pedido" aria-label="Ver mi pedido"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count">0</b></a>
+<div class="cbar" id="cbar" aria-live="polite"><span class="mchip" id="cbMesa" hidden></span><span class="sum" id="cbSum"></span><a href="#pedido">Ver pedido</a></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mcheck"><svg viewBox="0 0 52 52" width="56" height="56"><circle cx="26" cy="26" r="24" fill="#1fae4b"/><path d="M15 27l7 7 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -478,7 +510,12 @@ const combos=[
 ];
 const all=[...dishes,...drinks,...combos.map(c=>({id:c.id,n:'Combo '+c.n,p:c.p}))];
 const byId=Object.fromEntries(all.map(d=>[d.id,d]));
-const cart={};let mode='Delivery';let sending=false;
+const MESA=(()=>{let m=parseInt(new URLSearchParams(location.search).get('mesa'),10);
+ try{if(m>=1&&m<=99)sessionStorage.setItem('teresitaMesa',m);else m=parseInt(sessionStorage.getItem('teresitaMesa'),10)}catch(e){}
+ return m>=1&&m<=99?m:0})();
+// Real dish photos: put img/platos/<id>.webp in the repo and add the id here
+const FOTOS=new Set([]);
+const cart={};let mode=MESA?'En mesa':'Delivery';let sending=false;
 const money=v=>'S/ '+v.toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -494,7 +531,13 @@ const tints=[['#bfe9f3','#69c6dc'],['#ffd9ea','#f7a1c8'],['#fde7b6','#f2cf8a'],[
 const cats=['Todo',...new Set(dishes.map(d=>d.cat))];
 let cur='Todo';
 const renderTabs=()=>{$('#tabs').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')};
-const renderGrid=()=>{seed=11;$('#grid').innerHTML=dishes.filter(d=>cur==='Todo'||d.cat===cur).map((d,i)=>{const t=tints[i%4];return `<article class="dish" style="animation-delay:${i*45}ms"><div class="ph" style="--c1:${t[0]};--c2:${t[1]}">${d.hot?'<span class="badge">Más pedido</span>':''}${plate(d.f)}</div><div class="body"><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="row"><span class="price">${money(d.p)}</span><button type="button" class="add" data-id="${d.id}">Agregar</button></div></div></article>`}).join('')};
+const media=(d,i)=>{const t=tints[i%4];return FOTOS.has(d.id)?`<img src="img/platos/${d.id}.webp" alt="${esc(d.n)}" loading="lazy">`:plate(d.f)};
+const act=id=>cart[id]>0?`<div class="stp"><button type="button" data-q="${id}" data-d="-1" aria-label="Quitar uno">−</button><b>${cart[id]} en tu pedido</b><button type="button" data-q="${id}" data-d="1" aria-label="Agregar uno">+</button></div>`:`<button type="button" class="add" data-id="${id}"><span aria-hidden="true">＋</span> Agregar</button>`;
+const sticker=p=>`<span class="sticker"><small>S/</small><b>${Number.isInteger(p)?p:p.toFixed(2)}</b></span>`;
+const renderGrid=()=>{seed=11;const list=dishes.filter(d=>cur==='Todo'||d.cat===cur);
+ $('#grid').innerHTML=list.map((d,i)=>{const t=tints[i%4],feat=cur==='Todo'&&i===0;
+  return `<article class="dish${feat?' feat':''}" data-dish="${d.id}" style="animation-delay:${i*45}ms"><div class="ph" style="--c1:${t[0]};--c2:${t[1]}"><span class="cat">${esc(d.cat)}</span>${d.hot?'<span class="badge">★ Más pedido</span>':''}${sticker(d.p)}${media(d,i)}${feat?'':`<span class="ribbon-n">${esc(d.n)}</span>`}</div><div class="body">${feat?`<span class="kick">Plato estrella de la casa</span><h3>${esc(d.n)}</h3>`:''}<p>${esc(d.d)}</p><div class="act">${act(d.id)}</div></div></article>`}).join('')};
+const syncCards=()=>document.querySelectorAll('[data-dish]').forEach(el=>{const h=act(el.dataset.dish),box=el.querySelector('.act');if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h}});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;renderTabs();renderGrid()});
 
 const glass=c=>`<svg viewBox="0 0 64 76" aria-hidden="true"><path d="M14 10h36l-5 58H19z" fill="#ffffff22" stroke="#ffffff88" stroke-width="2"/><path d="M17 28h30l-3.6 38H20.6z" fill="${c}"/><circle cx="46" cy="12" r="9" fill="#5fae3b"/><circle cx="46" cy="12" r="6.5" fill="#e9f7c9"/><path d="M28 4l6 30" stroke="#e8157b" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -514,11 +557,18 @@ const renderCart=()=>{
  $('#lines').innerHTML=ids.length?ids.map(k=>`<div class="line"><span>${esc(byId[k].n)}</span><span class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Quitar uno">−</button><b>${cart[k]}</b><button type="button" data-q="${k}" data-d="1" aria-label="Agregar uno">+</button></span><span class="lp">${money(byId[k].p*cart[k])}</span></div>`).join(''):`<div class="empty">${mode==='Reservar mesa'?'Puedes reservar sin pedir platos, o adelantar tu pedido.':'Aún no agregas platos. Empieza por un ceviche clásico.'}</div>`;
  $('#tot').textContent=money(sum);
  $('#count').textContent=ids.reduce((s,k)=>s+cart[k],0);
- const res=mode==='Reservar mesa';
+ const res=mode==='Reservar mesa',enMesa=mode==='En mesa';
+ const n=ids.reduce((s,k)=>s+cart[k],0);
+ $('#cbSum').innerHTML=n?`${n} plato${n>1?'s':''} · <b>${money(sum)}</b>`:(MESA?'Elige tus platos de la carta':'');
+ $('#cbar').classList.toggle('on',(n>0||!!MESA)&&!cbHide);document.body.classList.toggle('has-bar',(n>0||!!MESA)&&!cbHide);
+ syncCards();
+ $('label[for=phone]').textContent=enMesa?'Celular (opcional)':'Celular';
+ $('label[for=name]').textContent=enMesa?'Tu nombre (opcional)':'Nombre';
+ $('#hint').textContent=enMesa?`Tu pedido llega al instante a la cocina y te lo llevamos a la Mesa ${MESA}. Pagas en caja o al mozo.`:'Tu pedido llega al instante a la cocina de Teresita. Pagas al recibir o en el local.';
  $('#fAddr').classList.toggle('hide',mode!=='Delivery');
  ['#fDate','#fTime','#fPeople'].forEach(s=>$(s).classList.toggle('hide',!res));
  if(!sending)$('#send').textContent=res?'Enviar reserva':'Enviar pedido';
- let txt=`Hola Teresita, quiero ${res?'reservar una mesa':'hacer un pedido'} (${mode}):\n`;
+ let txt=`Hola Teresita, quiero ${res?'reservar una mesa':'hacer un pedido'} (${enMesa?'Mesa '+MESA:mode}):\n`;
  if(ids.length)txt+=ids.map(k=>`• ${cart[k]} x ${byId[k].n}`).join('\n')+`\nTotal: ${money(sum)}\n`;
  if(res)txt+=`Día: ${val('#date')||'-'}  Hora: ${val('#time')||'-'}  Personas: ${$('#people').value}\n`;
  if(mode==='Delivery')txt+=`Dirección: ${val('#addr')||'-'}\n`;
@@ -526,33 +576,36 @@ const renderCart=()=>{
  waText=txt;
  try{localStorage.setItem('teresitaCart',JSON.stringify({cart}))}catch(e){}
 };
+let cbHide=false;
 const add=id=>{cart[id]=(cart[id]||0)+1};
 const setMode=m=>{mode=m;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===m));renderCart()};
 document.addEventListener('click',e=>{
  const a=e.target.closest('.add');
- if(a){add(a.dataset.id);renderCart();a.textContent='¡Listo!';a.classList.add('ok');setTimeout(()=>{a.textContent='Agregar';a.classList.remove('ok')},1100);toast(byId[a.dataset.id].n+' agregado');return}
+ if(a){add(a.dataset.id);const inCard=a.closest('[data-dish]');renderCart();if(!inCard){a.textContent='¡Listo!';a.classList.add('ok');setTimeout(()=>{a.textContent='Agregar';a.classList.remove('ok')},1100)}toast(byId[a.dataset.id].n+' agregado');return}
  const c=e.target.closest('[data-combo]');
  if(c){const k=combos[c.dataset.combo];add(k.id);renderCart();toast('Combo '+k.n+' agregado');return}
  const q=e.target.closest('[data-q]');
  if(q){const k=q.dataset.q;cart[k]=Math.max(0,cart[k]+Number(q.dataset.d));renderCart();return}
  const m=e.target.closest('#mode button');if(m){setMode(m.textContent);return}
- const dm=e.target.closest('[data-mode]');if(dm)setMode(dm.dataset.mode);
+ const dm=e.target.closest('[data-mode]');if(dm&&!MESA)setMode(dm.dataset.mode);
 });
 ['#name','#phone','#addr','#date','#time','#people','#spice'].forEach(s=>$(s).addEventListener('input',renderCart));
 const waUrl=extra=>`https://wa.me/${WA}?text=${encodeURIComponent((extra?extra+'\n':'')+waText)}`;
-const showModal=(code,total)=>{const res=mode==='Reservar mesa';$('#mTitle').textContent=res?'¡Reserva recibida!':'¡Pedido recibido!';$('#mText').textContent=res?`Te esperamos el ${val('#date')} a las ${val('#time')}.`:`Ya está en nuestra cocina. Total a pagar: ${money(Number(total))}.`;$('#mCode').textContent=code;$('#mWa').href=waUrl('Código '+code);$('#modal').hidden=false;$('#mClose').focus()};
+const okMark=document.querySelector('.mcheck').innerHTML;
+const showModal=(code,total)=>{const res=mode==='Reservar mesa',enMesa=mode==='En mesa';$('#mTitle').textContent=res?'¡Reserva recibida!':'¡Pedido recibido!';$('#mText').textContent=res?`Te esperamos el ${val('#date')} a las ${val('#time')}.`:enMesa?`Ya está en nuestra cocina. Te lo llevamos a la Mesa ${MESA}. Total: ${money(Number(total))}, pagas en caja o al mozo.`:`Ya está en nuestra cocina. Total a pagar: ${money(Number(total))}.`;$('#mWa').style.display=enMesa?'none':'';document.querySelector('.msmall').textContent=enMesa?'Si necesitas algo, muestra este código al mozo.':'Guarda este código para seguir tu pedido. Si quieres, avísanos también por WhatsApp.';$('#mCode').textContent=code;$('#mWa').href=waUrl('Código '+code);$('#modal').hidden=false;$('#mClose').focus()};
 $('#mClose').addEventListener('click',()=>{$('#modal').hidden=true});
 $('#cart').addEventListener('submit',async e=>{
  e.preventDefault();if(sending)return;
  const ids=Object.keys(cart).filter(k=>cart[k]>0&&byId[k]);
  if(mode!=='Reservar mesa'&&!ids.length){toast('Agrega al menos un plato');return}
- if(!val('#name')||!val('#phone')){toast('Escribe tu nombre y celular');(val('#name')?$('#phone'):$('#name')).focus();return}
- if(val('#phone').replace(/\D/g,'').length<6){toast('Revisa tu número de celular');$('#phone').focus();return}
+ const enMesa=mode==='En mesa';
+ if(!enMesa&&(!val('#name')||!val('#phone'))){toast('Escribe tu nombre y celular');(val('#name')?$('#phone'):$('#name')).focus();return}
+ if((!enMesa||val('#phone'))&&val('#phone').replace(/\D/g,'').length<6){toast('Revisa tu número de celular');$('#phone').focus();return}
  if(mode==='Delivery'&&!val('#addr')){toast('Escribe la dirección de entrega');$('#addr').focus();return}
  if(!sb){toast('Sin conexión: te llevamos a WhatsApp');open(waUrl(),'_blank');return}
  sending=true;$('#send').disabled=true;$('#send').textContent='Enviando…';
  const res=mode==='Reservar mesa';
- const {data,error}=await sb.rpc('crear_pedido',{p_tipo:mode,p_nombre:val('#name'),p_celular:val('#phone'),p_items:ids.map(k=>({id:k,q:cart[k]})),p_direccion:mode==='Delivery'?val('#addr'):null,p_fecha:res?val('#date'):null,p_hora:res?val('#time'):null,p_personas:res?$('#people').value:null,p_picante:$('#spice').value,p_nota:val('#note')||null});
+ const {data,error}=await sb.rpc('crear_pedido',{p_tipo:mode,p_nombre:val('#name'),p_celular:val('#phone'),p_items:ids.map(k=>({id:k,q:cart[k]})),p_direccion:mode==='Delivery'?val('#addr'):null,p_fecha:res?val('#date'):null,p_hora:res?val('#time'):null,p_personas:res?$('#people').value:null,p_picante:$('#spice').value,p_nota:val('#note')||null,...(enMesa?{p_mesa:MESA}:{})});
  sending=false;$('#send').disabled=false;
  if(error||!data||!data[0]){renderCart();toast(error&&error.message?error.message:'No se pudo enviar. Intenta otra vez.');return}
  const {codigo,total}=data[0];
@@ -561,6 +614,17 @@ $('#cart').addEventListener('submit',async e=>{
  $('#tCode').value=codigo;$('#tPhone').value=val('#phone');
  for(const k in cart)delete cart[k];$('#note').value='';renderCart();
 });
+/* table mode (QR on each table): lock the order type, greet once, keep the bar out of the form */
+if(MESA){
+ $('#mode').innerHTML=`<button type="button" aria-pressed="true">En mesa · Mesa ${MESA}</button>`;$('#mode').style.gridTemplateColumns='1fr';
+ $('#cbMesa').hidden=false;$('#cbMesa').textContent='Mesa '+MESA;
+ document.querySelector('#pedido h2').innerHTML=`Tu pedido para la <em>Mesa ${MESA}</em>`;document.querySelector('#pedido .lead').textContent='Revisa tus platos y envíalos. Llegan al instante a la cocina y te los llevamos a la mesa.';document.querySelector('#pedido .opts').style.display='none';$('#trackForm').style.display='none';
+ let seen=false;try{seen=sessionStorage.getItem('teresitaHola')==MESA;sessionStorage.setItem('teresitaHola',MESA)}catch(e){}
+ if(!seen){$('#mTitle').textContent=`¡Bienvenido a la Mesa ${MESA}!`;$('#mText').textContent='Mira la carta, agrega lo que quieras y envía tu pedido desde tu celular. Te lo llevamos a la mesa.';$('#mCode').textContent='';$('#mCode').hidden=true;
+  document.querySelector('.msmall').hidden=true;$('#mWa').style.display='none';$('.mcheck').innerHTML='<span style="font-size:46px;line-height:1">🍽️</span>';$('#mClose').textContent='Ver la carta';$('#modal').hidden=false;
+  $('#mClose').addEventListener('click',()=>{$('#mCode').hidden=false;document.querySelector('.msmall').hidden=false;$('.mcheck').innerHTML=okMark;$('#mClose').textContent='Listo';document.getElementById('carta').scrollIntoView({behavior:'smooth'})},{once:true})}
+}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{cbHide=es[0].isIntersecting;renderCart()},{rootMargin:'0px 0px -35% 0px'}).observe($('#cart'));
 const ST=[['nuevo','Recibido'],['cocina','En cocina'],['listo','Listo'],['en_camino','En camino'],['entregado','Entregado']];
 $('#trackForm').addEventListener('submit',async e=>{
  e.preventDefault();const out=$('#tOut');
