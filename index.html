@@ -10,10 +10,10 @@
 <style>
 /* VOICE occasion: a sunny beach restobar, warm and festive, true to the Teresita logo
    IDEA the logo's own scene: blurred tropical beach, palm fronds, white hand-drawn seafood, pink and navy lettering
-   PICTURE full-bleed beach with the real logo floating centre stage, palms swaying, gulls and foam moving
+   PICTURE full-bleed beach under a full band of white seafood line art, real logo hanging top-left, realistic palm fronds swaying, gull silhouettes flapping across the horizon
    COLOUR sea turquoise #0f8f8c, logo magenta #e8157b, logo navy #10357a, sand #f2cf8a, fish sky #3fa9dd
    TYPE Baloo 2 (rounded like "Cevicheria - Restobar") + Nunito
-   LAYOUT laptop: poster hero, logo centred over sand with copy and buttons below; phone: same stack, logo 80vw */
+   LAYOUT laptop: big logo badge top-left in the nav, headline and buttons centred on the sand; phone: logo badge left, copy below */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a2e);--ink:light-dark(#0f2547,#eaf3fb);--mute:light-dark(#4b5d77,#a8bdd3);--line:light-dark(#e6ecf3,#1c3552);--card:light-dark(#ffffff,#0c2440);--sandbg:light-dark(#fff6e3,#0b2036);--pink:#e8157b;--navy:#10357a;--sea:#0f8f8c;--sea2:#0a6f78;--sky:#3fa9dd;--sand:#f2cf8a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -41,8 +41,12 @@ img{max-width:100%;height:auto;display:block}
 nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
 nav.solid{background:color-mix(in srgb,#ffffff 90%,transparent);backdrop-filter:blur(10px);box-shadow:0 6px 24px -16px #0f254766}
 .nav{display:flex;align-items:center;gap:22px;height:72px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
-.brand img{height:54px;width:auto;transition:transform .3s}
-.brand:hover img{transform:rotate(-6deg) scale(1.05)}
+.brand{position:relative;flex:none;width:clamp(120px,14vw,200px);height:72px;z-index:2}
+.brand img{position:absolute;top:22px;left:0;width:100%;height:auto;filter:drop-shadow(0 14px 18px #0f254755);transform-origin:30% 20%;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:width .35s cubic-bezier(.2,.8,.2,1),top .35s,transform .2s;animation:bob 5s ease-in-out infinite}
+.brand:hover img{transform:rotate(-5deg) scale(1.04)}
+nav.solid .brand{width:70px}
+nav.solid .brand img{top:6px;animation:none}
+@media(max-width:600px){.brand{width:104px}}
 .links{display:flex;gap:24px;margin:0 0 0 auto;list-style:none;padding:0}
 .links a{text-decoration:none;font-weight:800;color:var(--navy);text-shadow:0 0 10px #fff,0 0 2px #fff;position:relative;padding:6px 0}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--pink);transform:scaleX(0);transition:transform .25s;transform-origin:left}
@@ -54,17 +58,24 @@ nav.solid{background:color-mix(in srgb,#ffffff 90%,transparent);backdrop-filter:
 .hero{position:relative;min-height:min(100svh,860px);overflow:hidden;display:grid;place-items:center;text-align:center;padding:96px max(5vw,16px) 150px;color:var(--navy)}
 .bg{position:absolute;inset:-6% -2%;background:url(playa.webp) center 55%/cover;will-change:transform;transform:translate3d(0,var(--py,0),0) scale(1.06)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f8f8c33,transparent 40%,#f2cf8a55 80%);z-index:1}
-.lart{position:absolute;top:0;right:0;width:min(62vw,820px);opacity:.75;-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 65%,transparent 92%);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 65%,transparent 92%);z-index:2;animation:drift 9s ease-in-out infinite}
-.palm{position:absolute;z-index:3;pointer-events:none}
-.palm.p1{top:-30px;right:-40px;width:clamp(200px,30vw,420px);transform-origin:100% 0;animation:sway 6s ease-in-out infinite}
-.palm.p2{bottom:90px;left:-60px;width:clamp(160px,22vw,300px);transform-origin:0 100%;animation:sway 7.5s ease-in-out infinite reverse;opacity:.9}
-.gulls{position:absolute;top:16%;left:0;width:100%;height:120px;z-index:3;pointer-events:none}
-.gull{animation:fly 22s linear infinite}
-.gull.g2{animation-duration:30s;animation-delay:-12s}
-.gull path{animation:flap .9s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+.lart{position:absolute;top:0;left:0;right:0;height:clamp(130px,15vw,230px);overflow:hidden;opacity:.8;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 60%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 60%,transparent 96%)}
+.lart i{position:absolute;inset:0 auto 0 0;width:calc(100% + var(--tw,1020px));background:url(lineart.png) 0 0/auto 100% repeat-x;animation:strip 70s linear infinite}
+@keyframes strip{to{transform:translateX(calc(-1 * var(--tw,1020px)))}}
+.palm{position:absolute;z-index:3;pointer-events:none;overflow:visible}
+.palm.p1{top:-40px;right:-30px;width:clamp(260px,38vw,600px)}
+.palm.p2{bottom:70px;left:-40px;width:clamp(220px,30vw,460px)}
+.fr{transform-box:view-box;animation:sway var(--d,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes sway{from{transform:rotate(calc(var(--a,3deg) * -1))}to{transform:rotate(var(--a,3deg))}}
+.birds{position:absolute;left:0;right:0;top:9%;height:38%;z-index:3;pointer-events:none;overflow:hidden}
+.bird{position:absolute;left:0;animation:fly var(--t,30s) linear infinite;animation-delay:var(--dl,0s)}
+.bird.rev{animation-name:flyr}
+.bird svg{display:block;animation:glide 4s ease-in-out infinite alternate}
+@keyframes flyr{from{transform:translateX(105vw)}to{transform:translateX(-140px)}}
+@keyframes glide{to{translate:0 14px}}
+@media(max-width:600px){.palm.p1{width:240px;right:-60px}.palm.p2{width:200px;left:-70px;bottom:120px}}
 .hin{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:820px}
-.logo{width:clamp(230px,min(34vw,44svh),440px);filter:drop-shadow(0 22px 28px #0f254755);animation:bob 5s ease-in-out infinite;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}
-.hero h1{font-size:clamp(30px,4.4vw,52px);color:var(--navy);text-shadow:0 2px 0 #ffffffaa}
+.kick{font:800 clamp(18px,2vw,24px) "Baloo 2",sans-serif;color:var(--pink);background:#ffffffcc;padding:4px 16px;border-radius:999px}
+.hero h1{font-size:clamp(38px,6vw,76px);color:var(--navy);text-shadow:0 2px 0 #ffffffaa}
 .hero p{font-size:18px;font-weight:600;margin:0;max-width:36em;color:#1d2f52}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
 .foam{position:absolute;left:0;right:0;bottom:-1px;height:120px;z-index:5}
@@ -73,13 +84,11 @@ nav.solid{background:color-mix(in srgb,#ffffff 90%,transparent);backdrop-filter:
 .facts{position:absolute;z-index:6;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:center;width:calc(100% - 32px);max-width:760px;font-size:14px;color:var(--mute);font-weight:600}
 .facts div{white-space:nowrap}
 .facts strong{color:var(--pink);font:800 18px "Baloo 2",sans-serif;margin-right:6px}
-@keyframes sway{50%{transform:rotate(-5deg)}}
 @keyframes bob{50%{translate:0 -14px}}
 @keyframes drift{50%{transform:translateX(-18px)}}
-@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(110vw)}}
-@keyframes flap{to{transform:scaleY(.4)}}
+@keyframes fly{from{transform:translateX(-140px)}to{transform:translateX(105vw)}}
 @keyframes wash{50%{transform:translateX(-60px)}}
-@media(max-width:600px){.hero{padding-bottom:170px}.logo{width:min(72vw,330px)}.lart{width:120vw;opacity:.5}.facts{gap:4px 18px}}
+@media(max-width:600px){.hero{padding-bottom:170px;padding-top:150px}.facts{gap:4px 18px}}
 /* ticker */
 .tk{overflow:hidden;padding:14px 0;margin:-14px 0 -14px;position:relative;z-index:7}
 .ticker{background:var(--pink);color:#fff;overflow:hidden;transform:rotate(-1.2deg);margin:0 -10px;box-shadow:0 10px 30px -14px #e8157b}
@@ -228,7 +237,7 @@ footer svg.top{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px
 <body>
 <nav id="nav">
   <div class="nav">
-    <a class="brand" href="#inicio" aria-label="Teresita, inicio"><img src="logo-sm.webp" alt="Teresita Cevichería Restobar" width="180" height="164"></a>
+    <a class="brand" href="#inicio" aria-label="Teresita, inicio"><img id="logo" src="logo.webp" alt="Teresita Cevichería Restobar" width="900" height="818"></a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <ul class="links" id="links">
       <li><a href="#carta">Carta</a></li>
@@ -243,12 +252,12 @@ footer svg.top{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px
 
 <header class="hero" id="inicio">
   <div class="bg" id="bg"></div>
-  <img class="lart" src="lineart.png" alt="">
-  <svg class="palm p1" viewBox="0 0 400 300" aria-hidden="true"><g fill="#0d5f3a"><path d="M400 0C320 30 250 60 170 150c60-40 130-70 230-80z"/><path d="M400 20C330 80 300 150 280 260c40-80 80-150 120-190z" fill="#127a4a"/><path d="M400 10C300 0 200 10 90 60c90-10 190-10 310 10z" fill="#0b4f30"/></g><g stroke="#e7f6ec" stroke-width="2" opacity=".35" fill="none"><path d="M398 6C320 40 250 80 180 145"/><path d="M398 24C340 90 305 160 286 250"/></g></svg>
-  <svg class="palm p2" viewBox="0 0 300 300" aria-hidden="true"><path d="M0 300C40 220 100 150 220 90 140 160 80 230 40 300z" fill="#127a4a"/><path d="M0 300C20 200 50 120 130 30 90 130 60 210 30 300z" fill="#0d5f3a"/><path d="M0 300C60 260 160 230 290 230 170 250 80 280 20 300z" fill="#0b4f30"/></svg>
-  <svg class="gulls" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><g class="gull"><path d="M0 40q12-14 24 0q12-14 24 0" fill="none" stroke="#10357a" stroke-width="3" stroke-linecap="round"/></g><g class="gull g2"><path d="M0 80q9-10 18 0q9-10 18 0" fill="none" stroke="#10357a" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+  <div class="lart" id="lart" aria-hidden="true"><i></i></div>
+  <div class="birds" id="birds" aria-hidden="true"></div>
+  <svg class="palm p1" id="palm1" viewBox="0 0 600 500" aria-hidden="true"></svg>
+  <svg class="palm p2" id="palm2" viewBox="0 0 600 500" aria-hidden="true"></svg>
   <div class="hin">
-    <img class="logo" id="logo" src="logo.webp" alt="Teresita Cevichería Restobar" width="900" height="818">
+    <span class="kick">Cevichería · Restobar</span>
     <h1>Del mar a tu mesa, con el sabor de siempre</h1>
     <p>Ceviches recién hechos, mariscos al fuego y la mejor barra de la playa. Pide por delivery, recoge en el local o reserva tu mesa.</p>
     <div class="cta"><a class="btn b-pink" href="#pedido">Hacer mi pedido</a><a class="btn b-white" href="#carta">Ver la carta</a></div>
@@ -510,12 +519,54 @@ const nav=$('#nav'),links=$('#links'),burger=$('#burger');
 burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 
+/* line-art band: tile width for a seamless loop */
+const lart=$('#lart');
+const setTile=()=>lart.style.setProperty('--tw',Math.round(lart.clientHeight*1020/230)+'px');
+setTile();new ResizeObserver(setTile).observe(lart);
+
+/* realistic palm fronds: rachis curve with tapered, drooping leaflets */
+const frond=(x0,y0,ang,len,bend,sd,shade)=>{
+ let s2=sd;const r=()=>(s2=s2*16807%2147483647)/2147483647;
+ const a=ang*Math.PI/180,ex=x0+Math.cos(a)*len,ey=y0+Math.sin(a)*len;
+ const nx=-Math.sin(a),ny=Math.cos(a),cx=(x0+ex)/2+nx*bend,cy=(y0+ey)/2+ny*bend+len*.12;
+ const pt=t=>[(1-t)**2*x0+2*(1-t)*t*cx+t*t*ex,(1-t)**2*y0+2*(1-t)*t*cy+t*t*ey];
+ const tg=t=>{const dx=2*(1-t)*(cx-x0)+2*t*(ex-cx),dy=2*(1-t)*(cy-y0)+2*t*(ey-cy);return Math.atan2(dy,dx)};
+ let leaves='',ribs='';const N=38;
+ for(let i=2;i<N;i++){const t=i/N,[px,py]=pt(t),th=tg(t);
+  const L=len*.42*Math.pow(Math.sin(Math.PI*Math.min(1,t*1.15)),.8)*(1-.35*t)*(.85+r()*.3);
+  for(const side of[-1,1]){
+   const la=th+side*(1.05+r()*.25);const droop=.55+r()*.25;
+   const tx=px+Math.cos(la)*L,ty=py+Math.sin(la)*L+L*droop*.45;
+   const mx=px+Math.cos(la)*L*.5,my=py+Math.sin(la)*L*.5;
+   const w=L*.075+1.2,ox=-Math.sin(la)*w,oy=Math.cos(la)*w;
+   const g=shade[(i+(side>0?1:0))%shade.length];
+   leaves+=`<path d="M${px.toFixed(1)} ${py.toFixed(1)}Q${(mx+ox).toFixed(1)} ${(my+oy).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(mx-ox).toFixed(1)} ${(my-oy+w*.6).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}Z" fill="${g}"/>`;
+   ribs+=`M${px.toFixed(1)} ${py.toFixed(1)}Q${mx.toFixed(1)} ${(my+w*.3).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+  }}
+ const [qx,qy]=pt(1);
+ return `<g class="fr" style="transform-origin:${x0}px ${y0}px;--d:${(5+r()*4).toFixed(1)}s;--dl:-${(r()*5).toFixed(1)}s;--a:${(1.5+r()*2.5).toFixed(1)}deg">
+  <g transform="translate(8 12)" opacity=".1" fill="#062612">${leaves.replace(/fill="[^"]+"/g,'')}</g>
+  ${leaves}<path d="${ribs}" stroke="#d9f2b8" stroke-width=".8" opacity=".35" fill="none"/>
+  <path d="M${x0} ${y0}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${qx.toFixed(1)} ${qy.toFixed(1)}" stroke="#4a6b2a" stroke-width="5" stroke-linecap="round" fill="none"/></g>`};
+const G1=['#1d5c2c','#2c7a35','#3b8f3c','#25692f','#4c9e45','#1a5228'],G2=['#2a6e32','#3f8f3e','#5aa84a','#32803a','#6bb556'];
+$('#palm1').innerHTML=frond(640,-30,150,520,60,7,G1)+frond(650,-20,125,470,-50,19,G2)+frond(640,-40,172,440,80,31,G1)+frond(660,10,105,380,40,43,G2);
+$('#palm2').innerHTML=frond(-50,560,-38,520,-70,53,G1)+frond(-60,540,-62,460,60,67,G2)+frond(-40,580,-14,420,-50,79,G1);
+
+/* gull silhouettes across the horizon, wings flapping */
+const UP='M2 7Q13 3 22 13Q26 16 30 17Q34 16 38 13Q47 3 58 7Q47 9 40 18Q35 21 30 21Q25 21 20 18Q13 9 2 7Z',
+ MID='M2 14Q13 11 22 15Q26 16 30 17Q34 16 38 15Q47 11 58 14Q47 15 40 19Q35 21 30 21Q25 21 20 19Q13 15 2 14Z',
+ DOWN='M5 25Q14 19 22 17Q26 16 30 17Q34 16 38 17Q46 19 55 25Q46 21 40 20Q35 22 30 21Q25 22 20 20Q14 21 5 25Z';
+const stillB=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bs=97;const br=()=>(bs=bs*16807%2147483647)/2147483647;
+$('#birds').innerHTML=Array.from({length:11},(_,i)=>{const far=br(),sz=(14+ (1-far)*34).toFixed(0),top=(far*62+4).toFixed(1),op=(.45+(1-far)*.5).toFixed(2),t=(26+far*30+br()*10).toFixed(1),dl=(-br()*40).toFixed(1),fl=(.55+far*.5+br()*.2).toFixed(2);
+ return `<div class="bird${i%4===3?' rev':''}" style="top:${top}%;--t:${t}s;--dl:${dl}s;opacity:${op}"><svg width="${sz}" height="${(sz/2).toFixed(0)}" viewBox="0 0 60 30" style="animation-duration:${(3+br()*3).toFixed(1)}s${i%4===3?';transform:scaleX(-1)':''}"><path d="${MID}" fill="#122b45">${stillB?'':`<animate attributeName="d" dur="${fl}s" repeatCount="indefinite" values="${UP};${MID};${DOWN};${MID};${UP}" begin="-${(br()*1).toFixed(2)}s"/>`}</path></svg></div>`}).join('');
+
 /* motion: parallax beach, solid nav, logo tilt */
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bg=$('#bg'),logo=$('#logo'),hero=$('#inicio');let ticking=false;
 const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY;nav.classList.toggle('solid',y>40);if(!still&&y<1000)bg.style.setProperty('--py',(y*.35).toFixed(1)+'px');ticking=false})};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-if(!still)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();logo.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');logo.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')});
+if(!still)hero.addEventListener('pointermove',e=>{if(nav.classList.contains('solid'))return;const r=hero.getBoundingClientRect();logo.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*14+'deg');logo.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*10+'deg')});
 hero.addEventListener('pointerleave',()=>{logo.style.setProperty('--rx','0deg');logo.style.setProperty('--ry','0deg')});
 
 /* start */
