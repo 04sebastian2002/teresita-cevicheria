@@ -225,7 +225,7 @@ footer{background:var(--navy);color:#c8d6f0;font-size:15px;position:relative}
 .fwaves .w1{opacity:.45;height:52px;--wd:14s;animation-direction:reverse}
 .fwaves .w2{height:42px;--wd:9s}
 @keyframes wave{to{transform:translateX(-50%)}}
-@media(max-width:760px){.fgrid{padding-top:120px;padding-bottom:130px}.fish{width:calc(var(--s)*.6)}.fish svg{opacity:calc(var(--o)*.45)}}
+@media(max-width:760px){.fish{width:calc(var(--s)*.6)}.fish svg{opacity:calc(var(--o)*.45)}}
 @media(prefers-reduced-motion:reduce){.fwaves svg{animation:none}}
 .fishes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .fish{position:absolute;left:0;top:var(--y);width:var(--s);animation:swimR var(--d) linear var(--dl) infinite}
@@ -241,7 +241,7 @@ footer{background:var(--navy);color:#c8d6f0;font-size:15px;position:relative}
 @keyframes tail{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @media(prefers-reduced-motion:reduce){.fish,.fish>i,.fish .tail,.fish .fin{animation:none}.fish{transform:translateX(var(--x0))}}
 footer .wrap{position:relative;z-index:1}
-.fgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 44px;align-items:center;padding-top:170px;padding-bottom:170px}
+.fgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 44px;align-items:center;padding-top:30px;padding-bottom:30px}
 .fbrand img{height:110px;width:auto}
 .fdata{display:grid;gap:10px;margin:0;font-size:15.5px}
 .fdata div{display:flex;gap:10px;align-items:baseline}
@@ -718,7 +718,7 @@ if(!stillB&&$('#crabs').animate){
    <path d="M194 41 C212 38 226 46 236 58 M190 46 C204 53 212 62 214 74 M194 44 C206 46 214 50 220 56" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
    <g class="tail" ${T(46,40)}><path d="M46 40 L14 16 C24 32 24 48 14 64Z"/></g><g class="fin" ${T(160,47)}><path d="M160 47 C154 58 142 62 136 60Z"/></g><circle cx="178" cy="36" r="2.4" fill="#10357a"/>`];
  // [top, width px, seconds to cross, opacity, swims left?, delay s, species]
- const F=[[.02,420,80,.9,0,0,0],[.20,150,42,.55,1,-12,1],[.25,115,36,.45,1,-20,1],[.06,270,60,.78,1,-30,2],[.73,380,78,.9,0,-35,3],[.80,200,50,.65,1,-6,1],[.42,320,95,.28,0,-50,0],[.68,240,62,.72,1,-55,2],[.14,175,48,.6,0,-18,1]];
+ const F=[[.01,300,70,.85,0,0,0],[.17,110,36,.5,1,-12,1],[.04,150,44,.65,1,-25,1],[.10,200,55,.75,1,-38,2],[.76,260,66,.85,0,-30,3],[.80,130,42,.65,1,-6,1],[.74,95,32,.5,0,-18,1],[.40,340,95,.22,0,-50,0],[.78,190,54,.7,1,-50,2]];
  box.innerHTML=F.map(([y,s,d,o,l,dl,k],i)=>`<div class="fish${l?' l':''}" style="--y:${y*100}%;--s:${s}px;--d:${d}s;--dl:${dl}s;--o:${o};--t:${(.45+s/400).toFixed(2)}s;--x0:${(i*13)%85}vw"><i><svg viewBox="0 0 200 80" fill="#fff">${shapes[k]}</svg></i></div>`).join('');
 })();
 /* motion: parallax beach, solid nav, logo tilt */
