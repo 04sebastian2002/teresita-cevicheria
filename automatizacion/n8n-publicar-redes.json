@@ -1,0 +1,567 @@
+{
+  "name": "Teresita · Publicar en Facebook e Instagram",
+  "nodes": [
+    {
+      "id": "8e2c4505-5e37-4795-98a3-50dc37551530",
+      "name": "Foto por Telegram",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Bot de Telegram Teresita"
+        }
+      },
+      "webhookId": "b05e0cd9-dd11-4cc5-adf9-220efb873f83"
+    },
+    {
+      "id": "5279d282-f317-4a42-98e7-3a8e69db989d",
+      "name": "Configuración",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fce9299f-792b-4d26-a43f-7c095e96433e",
+              "name": "CHAT_PERMITIDO",
+              "value": "PEGA_AQUI_TU_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "906404a4-d2c5-40c1-bf6f-4d6fdcbe998a",
+              "name": "FB_PAGE_ID",
+              "value": "PEGA_AQUI_EL_ID_DE_LA_PAGINA",
+              "type": "string"
+            },
+            {
+              "id": "be88c30e-8334-44a2-b6f3-ebfb6ef1fe5b",
+              "name": "IG_USER_ID",
+              "value": "PEGA_AQUI_EL_ID_DE_INSTAGRAM",
+              "type": "string"
+            },
+            {
+              "id": "270eadb2-60c1-4e28-979e-0f8c5b3f71ac",
+              "name": "GRAPH_VERSION",
+              "value": "v23.0",
+              "type": "string"
+            },
+            {
+              "id": "07eda87f-121c-48d4-b07a-c04c9c2cec9c",
+              "name": "SUPABASE_URL",
+              "value": "https://mrupxpqdncpkoifenhbw.supabase.co",
+              "type": "string"
+            },
+            {
+              "id": "ea5f2234-d88c-4cad-b61e-1f627346bfeb",
+              "name": "BUCKET",
+              "value": "publicaciones",
+              "type": "string"
+            },
+            {
+              "id": "bb40d40e-482c-4c9d-b96a-58f52460f13e",
+              "name": "WEB",
+              "value": "https://04sebastian2002.github.io/teresita-cevicheria/",
+              "type": "string"
+            },
+            {
+              "id": "6f7496eb-a294-4569-b146-7b488a0bcfe2",
+              "name": "PIE",
+              "value": "🛵 Delivery, recojo o reserva aquí 👉 {WEB}\n\n#ceviche #cevicheria #mariscos #comidaperuana #TeresitaCevicheria",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "a8903487-67a9-4472-b09a-f90ba7a55049",
+      "name": "¿Es el dueño y trae foto?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f3982556-0b54-4547-aa06-37d0c40338f6",
+              "leftValue": "={{ String($json.message.chat.id) }}",
+              "rightValue": "={{ $json.CHAT_PERMITIDO }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cae30042-ce91-44d9-824c-93c97582cd33",
+              "leftValue": "={{ ($json.message.photo || []).length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "31f72c48-e5c4-4e0d-879d-0fd375701b30",
+      "name": "Avisar: no autorizado",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        520
+      ],
+      "parameters": {
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "=Hola 👋 Para publicar, envía una FOTO con el texto en la descripción. (Tu chat id es {{ $json.message.chat.id }})",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Bot de Telegram Teresita"
+        }
+      }
+    },
+    {
+      "id": "c05631c2-8536-44f9-a522-d0cf5f96efea",
+      "name": "Descargar foto",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "fileId": "={{ $json.message.photo[$json.message.photo.length - 1].file_id }}",
+        "download": true,
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Bot de Telegram Teresita"
+        }
+      }
+    },
+    {
+      "id": "8500117c-4f60-45bd-bc0f-260f9f4c3e1b",
+      "name": "Preparar texto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Arma el texto de la publicación y el nombre del archivo\nconst cfg = $('Configuración').first().json;\nconst msg = cfg.message;\nconst base = (msg.caption || '').trim() || '¡Hoy en Teresita Cevichería! 🐟🍋';\nconst pie = cfg.PIE.replace('{WEB}', cfg.WEB);\nconst archivo = `teresita-${Date.now()}.jpg`;\nreturn [{\n  json: {\n    texto: `${base}\\n\\n${pie}`,\n    archivo,\n    urlPublica: `${cfg.SUPABASE_URL}/storage/v1/object/public/${cfg.BUCKET}/${archivo}`,\n    chatId: msg.chat.id,\n  },\n  binary: $input.first().binary,\n}];"
+      }
+    },
+    {
+      "id": "cbf1e90d-8141-4db6-a5a7-24df7ed776c3",
+      "name": "Subir foto a Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Configuración').first().json.SUPABASE_URL }}/storage/v1/object/{{ $('Configuración').first().json.BUCKET }}/{{ $json.archivo }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "image/jpeg"
+            },
+            {
+              "name": "x-upsert",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Supabase - clave secreta"
+        }
+      }
+    },
+    {
+      "id": "f3f58fbb-ae63-4c06-a76f-7cc70f7a7a42",
+      "name": "Publicar en Facebook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Configuración').first().json.GRAPH_VERSION }}/{{ $('Configuración').first().json.FB_PAGE_ID }}/photos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $('Preparar texto').first().json.urlPublica }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Preparar texto').first().json.texto }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Meta - token de la página"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3e293d03-40a9-4b31-921e-ffa3dbfd486f",
+      "name": "Instagram: preparar post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Configuración').first().json.GRAPH_VERSION }}/{{ $('Configuración').first().json.IG_USER_ID }}/media",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "image_url",
+              "value": "={{ $('Preparar texto').first().json.urlPublica }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Preparar texto').first().json.texto }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Meta - token de la página"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9da92c4f-f3da-47b1-a805-8087faf375dc",
+      "name": "Esperar a Instagram",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        300
+      ],
+      "parameters": {
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "3f9bd079-66b5-4101-998d-1b75ed624258"
+    },
+    {
+      "id": "2e363430-83fd-4cbb-a5d5-b8fadd2ecaf6",
+      "name": "Instagram: publicar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $('Configuración').first().json.GRAPH_VERSION }}/{{ $('Configuración').first().json.IG_USER_ID }}/media_publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Meta - token de la página"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "f7eaa6f1-fc21-4742-863a-ab456777916e",
+      "name": "Juntar resultados",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1980,
+        200
+      ],
+      "parameters": {
+        "mode": "append"
+      }
+    },
+    {
+      "id": "667dff0b-14a4-498d-8d13-1e7c3874ad07",
+      "name": "Resumen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Revisa qué salió bien y arma la respuesta para el dueño\nconst fb = $('Publicar en Facebook').first().json;\nconst ig = $('Instagram: publicar').first().json;\nconst ok = j => j && (j.id || j.post_id) && !j.error;\nconst err = j => (j && j.error && (j.error.message || JSON.stringify(j.error))) || 'sin respuesta';\nconst lineas = [\n  ok(fb) ? '✅ Facebook: publicado' : `❌ Facebook: ${err(fb)}`,\n  ok(ig) ? '✅ Instagram: publicado' : `❌ Instagram: ${err(ig)}`,\n  '⏳ TikTok: pendiente (súbelo con Metricool o a mano por ahora)',\n];\nreturn [{ json: { chatId: $('Preparar texto').first().json.chatId, texto: lineas.join('\\n') } }];",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "bb92f5a0-d504-4cae-a38a-f8cfee5007d3",
+      "name": "Responder al dueño",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2420,
+        200
+      ],
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.texto }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Bot de Telegram Teresita"
+        }
+      }
+    },
+    {
+      "id": "3169ffb7-f91d-4c78-9f13-5cb464962dc2",
+      "name": "Nota",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -120
+      ],
+      "parameters": {
+        "width": 640,
+        "height": 260,
+        "content": "## Teresita · Publicar en redes\n1. Credenciales: **Bot de Telegram Teresita**, **Meta - token de la página** (Header Auth: `Authorization` = `Bearer TU_TOKEN`), **Supabase - clave secreta** (Header Auth: `apikey` = tu clave secreta `sb_secret_...`).\n2. Rellena el nodo **Configuración**.\n3. Activa el flujo y manda una foto con su texto al bot.\n\nGuía completa: `automatizacion/README.md` del repositorio."
+      }
+    }
+  ],
+  "connections": {
+    "Foto por Telegram": {
+      "main": [
+        [
+          {
+            "node": "Configuración",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuración": {
+      "main": [
+        [
+          {
+            "node": "¿Es el dueño y trae foto?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Es el dueño y trae foto?": {
+      "main": [
+        [
+          {
+            "node": "Descargar foto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar: no autorizado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar foto": {
+      "main": [
+        [
+          {
+            "node": "Preparar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar texto": {
+      "main": [
+        [
+          {
+            "node": "Subir foto a Supabase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Subir foto a Supabase": {
+      "main": [
+        [
+          {
+            "node": "Publicar en Facebook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Instagram: preparar post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: preparar post": {
+      "main": [
+        [
+          {
+            "node": "Esperar a Instagram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar a Instagram": {
+      "main": [
+        [
+          {
+            "node": "Instagram: publicar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publicar en Facebook": {
+      "main": [
+        [
+          {
+            "node": "Juntar resultados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram: publicar": {
+      "main": [
+        [
+          {
+            "node": "Juntar resultados",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Juntar resultados": {
+      "main": [
+        [
+          {
+            "node": "Resumen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resumen": {
+      "main": [
+        [
+          {
+            "node": "Responder al dueño",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
